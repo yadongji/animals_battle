@@ -63,6 +63,8 @@ namespace ArenaAnimals.Presentation
         public Vector3 BriefcaseOffset=new(0,-.36f,-.016f);
         public Vector2 SunglassesUV=new(.5f,.57f),CigarUV=new(.57f,.37f);
         public Vector2 SunglassesSize=new(.46f,.17f),CigarSize=new(.24f,.065f);
+        [Header("可选：Unity 原生可编辑关键帧动画控制器 (Ctrl+6 直接调帧)")]
+        public RuntimeAnimatorController CustomAnimatorController;
         public FaceExpressionSet Faces;
         public Vector3 FacePosition=new(.04f,.72f,-.025f);
         public Vector2 FaceSize=new(1.05f,.57f);

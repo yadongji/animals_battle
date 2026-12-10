@@ -15,6 +15,7 @@ namespace ArenaAnimals.Presentation
         private Transform _biteFangs;
         private static Material _biteFangsMat;private static Texture2D _biteFangsTex;private static int _biteFangsRefs;
         private ArticulatedCatRig _articulated;
+        private ArtistPaperAnimatorBridge _animBridge;
         public ArticulatedCatRig Articulated=>_articulated&&_set&&_set.UseArticulatedCat?_articulated:null;
         public int RenderPartCount=>_set&&_set.UseArticulatedCat?12:8;
         private bool IsStandingCat=>_set&&!_set.Quadruped&&!_set.UseArticulatedCat&&_owner&&_owner.AnimalConfigId==1004;
@@ -130,7 +131,10 @@ namespace ArenaAnimals.Presentation
             }
             _peeking=_bones[0].GetComponent<FullHeadPeekingPupils>();if(!_peeking)_peeking=_bones[0].gameObject.AddComponent<FullHeadPeekingPupils>();_peeking.Configure(set,_sizes[0],source.PaperMaterial,source.QuadMesh);
             _popEyeballs=_bones[0].GetComponent<CartoonPopEyeballsVisual>();if(!_popEyeballs)_popEyeballs=_bones[0].gameObject.AddComponent<CartoonPopEyeballsVisual>();_popEyeballs.Configure(_owner,set,_sizes[0],source.PaperMaterial,source.QuadMesh);
-            _boss=_bones[0].GetComponent<BossAccessoryLayer>();if(set.EnableBossAccessories&&!_boss)_boss=_bones[0].gameObject.AddComponent<BossAccessoryLayer>();if(_boss)_boss.Configure(_owner,source,set,_sizes[0]);ResetSpring();
+            _boss=_bones[0].GetComponent<BossAccessoryLayer>();if(set.EnableBossAccessories&&!_boss)_boss=_bones[0].gameObject.AddComponent<BossAccessoryLayer>();if(_boss)_boss.Configure(_owner,source,set,_sizes[0]);
+            if(set.CustomAnimatorController){_animBridge??=new ArtistPaperAnimatorBridge();_animBridge.Configure(_root,set.CustomAnimatorController);}
+            else if(_animBridge!=null)_animBridge.Configure(_root,null);
+            ResetSpring();
         }
         public void SetActive(bool active)
         {
@@ -350,6 +354,13 @@ namespace ArenaAnimals.Presentation
                 float rebound=_source.ChairRecoverPulse;
                 if(Mathf.Abs(rebound)>.001f){_bones[1].localScale=Vector3.Scale(_bones[1].localScale,new Vector3(1-rebound*.05f,1+rebound*.08f,1));SyncAttachmentsToBelly(false);for(int i=2;i<=3;i++)SetArmPose(i,_bones[i].localRotation,_bones[i].localScale);}
                 if(_owner&&_owner.Squirrel&&_source.StuffMouthProgress>=0)ApplyStuffMouth(_source.StuffMouthProgress);
+            }
+            if(_animBridge!=null&&_animBridge.HasController)
+            {
+                if(_animBridge.TryEvaluate(dt,speed,_source,_owner))
+                {
+                    _root.localRotation=Quaternion.identity;
+                }
             }
             var tint=_source.CurrentBodyTint;float flash=_source.CurrentFlash,erase=_owner&&_owner.Stains?_owner.Stains.EraseAmount:0;
             bool eyesPopping=_popEyeballs&&_popEyeballs.IsActive&&FullHeadActive&&!_source.IsCatRestBallVisible;
