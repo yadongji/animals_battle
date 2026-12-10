@@ -1,0 +1,5 @@
+<root>
+    <topmodule name="ArenaAnimals.Config"/>
+    <group name="c" default="1"/>
+    <group name="s" default="0"/>
+</root>

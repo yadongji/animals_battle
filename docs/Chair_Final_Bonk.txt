@@ -1,0 +1,40 @@
+折凳最后一击精修
+
+行为
+- 2001 剩余耐久 > 1：近战仍压扁；最后耐久 = 1：解除旧 Crushed，改为 ChairStun 短眩晕。
+- 最后一击仍通过原 DamagePipeline；格挡先于 Lua，耐久仍在 Sweep 后消耗。末击退出扁饼飞盘加成，使用正常基础击退；基础伤害、投掷、体力与围墙反弹均不变。
+- 破木板、鼓包、抱头和 >~~~< 表情继续共用 1.5 秒期限；短眩晕结束可直立移动。
+- 镜像客户端收到“短眩晕 + 破凳挂件”快照时不再保留旧 Crushed 姿态，不增加协议字段。
+
+鼓包
+- RosySwelling = (0.21, 0.26, 0.20)，底部贴头皮；高光同步缩小。
+- 0–0.48s：从 (0.35, 0.05, 0.35) 弹性长大；随后 ±6% 微跳；末 0.20s 平滑缩退。
+- 3 颗 0.13m 亮黄星星在 0.15s 后弹出，以 120° 间距沿倾斜椭圆轨道转动。
+- 领奖台复用克制的完成尺寸、三颗星星和同一到期清理；不重播鼓包生长。
+- 所有节点与引用初始化时缓存，逐帧只更新 Transform；无新增全局时钟修改。
+
+参数位置
+- ConfigTables.Tuning / ArenaTuning：ChairStun（默认 0.65s）。
+- Resources/DurianComedyTuning.asset：BrokenChairDuration（仍为 1.5s）。
+- Presentation/ComedyPropGeometry.cs：MakeCartoonBump 的尺寸；BumpScale 的生长/消退曲线；PoseBumpStar 的延迟/轨道。
+
+修改文件
+- Assets/LuaScripts/Combat/AnimalRules.lua：最后耐久分流；复用已生成的 HeldItem、CurrentDurability、ClearStatus。
+- Assets/Resources/LuaScripts/Combat/AnimalRules.lua.txt：同步构建用 Lua 副本，与源码逐字节一致。
+- Assets/Scripts/Combat/AnimalEntity.cs：客户端显式解除旧压扁姿态。
+- Assets/Scripts/Presentation/ComedyPropGeometry.cs：小鼓包、三颗星星及共享时间曲线。
+- Assets/Scripts/Presentation/AnimalComedyPropAttachComp.cs：局内按 totalDuration - remaining 取样，快照不重启生长。
+- Assets/Scripts/Presentation/MatchPodiumPresenter.cs：领奖台完成尺寸及三颗星星。
+- Assets/Scripts/Tests/DurianChairSmokeCheck.cs：末击短晕/解除压扁、鼓包各阶段、三颗星星、晚到快照、清理与零分配检查。
+- Assets/Scripts/Tests/VisualPolishSmokeCheck.cs：更新三颗星星断言。
+- Assets/Scripts/Tests/OvernightMilestoneSmokeCheck.cs：领奖台尺寸与三颗星星断言。
+- Tools/Verify-ChairFinalBonk-SourcePolicy.ps1：源码、预生成 Wrap、公共签名、围墙/物理/网络文件保护检查。
+- docs/Chair_Final_Bonk.txt：本说明。
+
+手测
+1. Phase1Greybox 点 Play；实验室给攻击者一把 2001，前两下确认目标变扁。
+2. 留目标 Crushed 再打最后一下：目标弹回直立、短晕、木板套脖并双手抱头。
+3. 0.5x 实验室慢放观察鼓包贴头皮长大、0.15s 后三颗星星绕圈，1.5s 到期全部清理。
+4. 结算领奖台检查同样的小鼓包、三颗星星及到期清理；联机末击客户端也应直立。
+
+自动回归结果见 Artifacts/chair-final-bonk-validation/verification-overview.json。

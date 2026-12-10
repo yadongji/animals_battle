@@ -1,0 +1,86 @@
+大熊猫 Boss 三件套与 3D 赛璐璐肉球 — 使用与验收记录
+
+本次范围
+1001 的表现层升级；使用现有 BossAccessoryChangedEvent / BossState 1=完好、2=破损，
+以及现有空格表现 Kind 23 和快照速度。未改动伤害、翻滚时长/CD、刚体、撞墙弹性、Lua 卡牌或网络协议。
+
+一、生成与切图
+使用内置 image_gen，参考 ArtReferences/Panda/Panda_Cel_Final_CharacterSheet_v4.png。
+选定的 2×3 配件图：ArtReferences/Panda/Panda_BossProps_v1.png。
+生成提示词：Panda_BossProps_Prompt_v1.txt；修正提示词：Panda_BossProps_RefinementPrompt_v1.txt。
+完整记录：Panda_BossProps_Generation_v1.txt；原始模型输出保存在 Generation/Panda_BossProps_v1_raw.png。
+离线工具将外连背景统一为 RGB(251,231,208)，棕色收敛为两档平涂，再做 exterior flood keying。
+保留不透明白贴纸边；公文包提手内的背景开孔单独处理。原始生成图不会被后处理覆盖。
+
+Assets/GameAssets/Paper/CommercialPanda/ 中的六个成品：
+BossSunglasses_Intact.png / BossSunglasses_Broken.png
+BossCigar_Intact.png / BossCigar_Broken.png
+BossBriefcase_Intact.png / BossBriefcase_Broken.png
+PNG 自动设置为 Sprite、Alpha Is Transparency、Clamp、Bilinear、无有损压缩。
+PandaBossAtlasManifest.json 记录每件物品在原图内的切图矩形。
+菜单 ArenaAnimals > Commercial Panda > Extract Atlases And Apply Default Skin 会重新切图并配置默认 1001 皮肤。
+CommercialPandaAuthoring 已删除 MakeAccessoryPlaceholders，不会再次覆盖为像素方块。
+
+二、三件套和破防
+Assets/Resources/CommercialPandaParts.asset：
+SunglassesSize=(0.76,0.25)，CigarSize=(0.48,0.14)，CigarUV=(0.64,0.34)。
+雪茄成图包括烟丝或折断段，因此渲染 Quad 保留成图比例，并将咬住的一端固定到嘴角；
+完好微翘 +10°，破损下垂 -28°，破损熄火后程序烟丝关闭。
+BriefcaseSize=(0.46,0.40)，BriefcaseOffset=(0,-0.36,-0.016)，挂在 ArmR 上。空手右臂外伸 0.18m，公文包围绕提手而非底部摆动，爪心持续贴合提手。
+空手时公文包随右臂及弹簧摆角晃动；拿道具、举人、抱头、拔榴莲、翻滚时隐藏。
+状态 1 的普通脸映射为 AttackOrSmug，头部轻抬 0.015；破防后普通脸恢复 Normal。
+睡眠、受伤、拍扁等表情优先级保留。
+首次重击/武器/撞墙使用原事件切状态 2，同时切换破损公文包、碎镜片与 8 张纸钞。
+纸钞/文件为初始化时预建的 Quad，复用透明 Unlit 材质和属性块，0.9 秒旋转飘落并淡出。
+领奖台复制配件状态与公文包显示姿态；可靠致命命中晚于总结算时也会更新破损状态。
+
+三、3D 肉球
+PaperBillboardVisual 自动为 1001 初始化 PandaRollBallVisual。
+肉球在 PaperFacing/Pose/Flip 之外，避免继承纸片翻面、平面自转或侧躺。
+翻滚时隐藏分层身体/Face/旧单片与小爪，结束后恢复，叠加 0.25 秒展开果冻。
+PandaRollGeometry 由奶白球体、黑肩带、立体黑耳、缩团小脸、四爪与尾巴组成。
+PandaRollCel 是纯色 Unlit + 一档硬边暗部，无 Standard/PBR 高光；外沿复用黑色反面描边。
+黑肩带采用多条纬线贴合球面，避免滚动时出现穿插的白色锯齿缝。
+
+Play 模式下选择动物 VisualRoot 下 PaperBillboardVisual 所在对象：
+PandaRollBallVisual.Radius=0.72：视觉球半径，不改变物理碰撞体。
+RotationMultiplier=1.25：speed / radius 的漫画转速倍率。
+BounceHeight=0.045：半圈一次的轻微颠簸高度。
+MovingStretch=0.085：沿前进方向的视觉拉长。
+旋转轴 Cross(up,horizontalVelocity.normalized)，世界空间累乘 AngleAxis。
+起滚前 0.08 秒压缩；撞击脉冲只压缩视觉球。
+3 条复用速度弧与 6 个尘土池对象在初始化时创建；更新阶段不实例化材质/网格/对象。
+纯客户端使用复制速度与原有 Kind 23 演出；领奖台冻结同款肉球，保留当时旋转。
+
+四、实验室 5 分钟验收
+1. 打开 Phase1Greybox，菜单 ArenaAnimals > Comedy Effect Lab，点启动 Play 并自动进入，选 1001。
+   点击「重置老板三件套」与「循环走路步态演示」：墨镜遮眼圈、粗雪茄叼嘴角、公文包在肚子外侧摆动。
+2. 点「拍碎老板三件套 · 爆钞票」：看墨镜歪裂、雪茄折断熄火、公文包爆盖，8 张纸钞/文件飞出后消退。
+   等恢复普通表情，应由坏笑变为清澈呆萌脸。再次拍打不重复首次破裂效果。
+3. 分别点持折凳、抓大榴莲、举人和破折凳抱头：确认公文包隐藏，恢复空手后重新出现。
+4. 点「大熊猫 · 3D 赛璐璐肉球翻滚」或在实战按空格；转镜头从侧/前/后观察脸、耳、黑背和尾巴滚过。
+   可用实验室既有 0.5x 慢放观察压缩、真实方向滚动、尘土、结束展开。
+   慢放控制沿用既有实验室功能，本次战斗/视觉代码不写 Time.timeScale。
+5. 进行三轮至结算：确认破损三件套/当前滚团姿态可保留到领奖台；双开包复测另一端同步。
+
+五、自动验收入口
+Tools/Run-Overnight-Validation.ps1：25 组（既有 24 组 + panda-boss-roll）。
+新增旗标 -arenaPandaBossRollTest <输出目录>。
+Tools/Verify-PandaBossRoll-SourcePolicy.ps1：保护物理/Lua/Wrap、既有方法签名、配置和输入 API。
+Tools/Verify-PandaBossRoll-Multiplayer.ps1：Mirror 专项、真实 Host/Client KCP、关闭 xLua/Mirror 编译回退。
+该脚本结束时按字节恢复原工程宏，默认单人宏保持不变。
+Builds/Windows/大乱斗.exe 是单人验收包；Builds/MultiplayerTest/ArenaAnimals.exe 是 Mirror 双开包。
+详细报告、截图、宏编译日志与源文件清单位于 Artifacts/panda-boss-roll-validation/。
+
+六、修改文件
+新表现组件：PandaComicTextures.cs、PandaRollGeometry.cs、PandaRollBallVisual.cs。
+新 Shader：Resources/PandaRollCel.shader、Resources/BossComicPaper.shader。
+现有表现：BossAccessoryLayer.cs、LayeredPaperPartSet.cs、LayeredPaperRig.cs、PaperBillboardVisual.cs、
+AnimalComedyPropAttachComp.cs、ComedyLabController.cs、MatchPodiumPresenter.cs。
+编辑器：CommercialPandaAtlasUtility.cs、CommercialPandaAuthoring.cs、CommercialPandaAssetAudit.cs、ComedyEffectLabWindow.cs。
+测试：新增 PandaBossRollSmokeCheck.cs；更新 CommercialPandaSmokeCheck.cs、OvernightNetworkSmokeCheck.cs，
+GameEntry.cs 注册新检查，Run-Overnight-Validation.ps1 增加新套件。
+资源：CommercialPandaParts.asset 配置三件套；PandaLayeredParts.asset 仅序列化新增字段默认值；六 PNG 和切图 manifest。
+验证工具：Run-PandaBossRoll-Network-Validation.ps1、Verify-PandaBossRoll-Multiplayer.ps1、Verify-PandaBossRoll-SourcePolicy.ps1。
+另含上述生成原图/提示词记录、本说明，以及 Unity 自动生成的新资源 .meta。
+完整逐文件 SHA256 清单见 Artifacts/panda-boss-roll-validation/source-manifest.json。

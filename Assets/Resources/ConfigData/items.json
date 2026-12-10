@@ -1,0 +1,534 @@
+{
+  "rows": [
+    {
+      "id": 2001,
+      "code": "folding_chair",
+      "display_name": "好折凳",
+      "category": 2,
+      "durability": 3,
+      "stamina_throw_cost": 2,
+      "is_high_value": true,
+      "base_damage": 24.0,
+      "knockback_force": 15.0,
+      "tags": [
+        1
+      ],
+      "icon_key": "Icons/item_folding_chair",
+      "prefab_key": "Greybox/Item_FoldingChair"
+    },
+    {
+      "id": 2002,
+      "code": "frying_pan",
+      "display_name": "平底锅",
+      "category": 2,
+      "durability": 3,
+      "stamina_throw_cost": 2,
+      "is_high_value": true,
+      "base_damage": 18.0,
+      "knockback_force": 12.0,
+      "tags": [
+        1
+      ],
+      "icon_key": "Icons/item_frying_pan",
+      "prefab_key": "Greybox/Item_FryingPan"
+    },
+    {
+      "id": 2003,
+      "code": "feather_duster",
+      "display_name": "鸡毛掸子",
+      "category": 2,
+      "durability": 3,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 14.0,
+      "knockback_force": 16.0,
+      "tags": [
+        1
+      ],
+      "icon_key": "Icons/item_feather_duster",
+      "prefab_key": "Greybox/Item_FeatherDuster"
+    },
+    {
+      "id": 2004,
+      "code": "five_three_book",
+      "display_name": "五年高考三年模拟",
+      "category": 2,
+      "durability": 2,
+      "stamina_throw_cost": 2,
+      "is_high_value": true,
+      "base_damage": 22.0,
+      "knockback_force": 11.0,
+      "tags": [
+        1,
+        4
+      ],
+      "icon_key": "Icons/item_five_three",
+      "prefab_key": "Greybox/Item_FiveThree"
+    },
+    {
+      "id": 2005,
+      "code": "rooster_basketball",
+      "display_name": "鸡哥篮球",
+      "category": 2,
+      "durability": 999,
+      "stamina_throw_cost": 1,
+      "is_high_value": true,
+      "base_damage": 14,
+      "knockback_force": 12.5,
+      "tags": [
+        1
+      ],
+      "icon_key": "Icons/item_basketball",
+      "prefab_key": "Greybox/Item_Basketball"
+    },
+    {
+      "id": 2006,
+      "code": "voice_60s_bat",
+      "display_name": "60秒语音大棒",
+      "category": 2,
+      "durability": 2,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 16.0,
+      "knockback_force": 13.0,
+      "tags": [
+        1
+      ],
+      "icon_key": "Icons/item_voice60",
+      "prefab_key": "Greybox/Item_Voice60"
+    },
+    {
+      "id": 2101,
+      "code": "banana_peel",
+      "display_name": "香蕉皮",
+      "category": 1,
+      "durability": 1,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 2.0,
+      "knockback_force": 0.0,
+      "tags": [
+        8
+      ],
+      "icon_key": "Icons/item_banana",
+      "prefab_key": "Greybox/Item_BananaPeel"
+    },
+    {
+      "id": 2102,
+      "code": "durian",
+      "display_name": "榴莲",
+      "category": 1,
+      "durability": 2,
+      "stamina_throw_cost": 2,
+      "is_high_value": false,
+      "base_damage": 22.0,
+      "knockback_force": 14.0,
+      "tags": [
+        1,
+        2
+      ],
+      "icon_key": "Icons/item_durian",
+      "prefab_key": "Greybox/Item_Durian"
+    },
+    {
+      "id": 2103,
+      "code": "red_overdraft",
+      "display_name": "红色超额花呗",
+      "category": 1,
+      "durability": 1,
+      "stamina_throw_cost": 2,
+      "is_high_value": true,
+      "base_damage": 14.0,
+      "knockback_force": 4.0,
+      "tags": [
+        3
+      ],
+      "icon_key": "Icons/item_red_overdraft",
+      "prefab_key": "Greybox/Item_RedOverdraft"
+    },
+    {
+      "id": 2104,
+      "code": "golden_fries",
+      "display_name": "黄金薯条",
+      "category": 1,
+      "durability": 1,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 4.0,
+      "knockback_force": 2.0,
+      "tags": [
+        6
+      ],
+      "icon_key": "Icons/item_fries",
+      "prefab_key": "Greybox/Item_GoldenFries"
+    },
+    {
+      "id": 2105,
+      "code": "iced_americano",
+      "display_name": "冰美式",
+      "category": 1,
+      "durability": 1,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 6.0,
+      "knockback_force": 4.0,
+      "tags": [
+        5
+      ],
+      "icon_key": "Icons/item_americano",
+      "prefab_key": "Greybox/Item_IcedAmericano"
+    },
+    {
+      "id": 2106,
+      "code": "signal_460",
+      "display_name": "红色460信号弹",
+      "category": 1,
+      "durability": 1,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 8.0,
+      "knockback_force": 3.0,
+      "tags": [
+        7
+      ],
+      "icon_key": "Icons/item_460",
+      "prefab_key": "Greybox/Item_Signal460"
+    },
+    {
+      "id": 2201,
+      "code": "food_2201",
+      "display_name": "鲜嫩竹笋",
+      "category": 1,
+      "durability": 1,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 4.0,
+      "knockback_force": 2.0,
+      "tags": [
+        6
+      ],
+      "icon_key": "Icons/food_2201",
+      "prefab_key": "Paper/Food_2201"
+    },
+    {
+      "id": 2202,
+      "code": "food_2202",
+      "display_name": "极品大香球",
+      "category": 1,
+      "durability": 1,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 4.0,
+      "knockback_force": 2.0,
+      "tags": [
+        6
+      ],
+      "icon_key": "Icons/food_2202",
+      "prefab_key": "Paper/Food_2202"
+    },
+    {
+      "id": 2203,
+      "code": "food_2203",
+      "display_name": "大块奶酪",
+      "category": 1,
+      "durability": 1,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 4.0,
+      "knockback_force": 2.0,
+      "tags": [
+        6
+      ],
+      "icon_key": "Icons/food_2203",
+      "prefab_key": "Paper/Food_2203"
+    },
+    {
+      "id": 2204,
+      "code": "food_2204",
+      "display_name": "烤小鱼干",
+      "category": 1,
+      "durability": 1,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 4.0,
+      "knockback_force": 2.0,
+      "tags": [
+        6
+      ],
+      "icon_key": "Icons/food_2204",
+      "prefab_key": "Paper/Food_2204"
+    },
+    {
+      "code": "study_pencil",
+      "icon_key": "Icons/study_pencil",
+      "base_damage": 6,
+      "durability": 2,
+      "prefab_key": "Paper/study_pencil",
+      "is_high_value": false,
+      "knockback_force": 3,
+      "display_name": "红蓝双头铅笔",
+      "tags": [
+        1
+      ],
+      "stamina_throw_cost": 1,
+      "id": 2301,
+      "category": 2
+    },
+    {
+      "code": "study_paint",
+      "icon_key": "Icons/study_paint",
+      "base_damage": 3,
+      "durability": 1,
+      "prefab_key": "Paper/study_paint",
+      "is_high_value": false,
+      "knockback_force": 1.2,
+      "display_name": "水彩颜料管",
+      "tags": [
+        1
+      ],
+      "stamina_throw_cost": 1,
+      "id": 2302,
+      "category": 1
+    },
+    {
+      "code": "study_eraser",
+      "icon_key": "Icons/study_eraser",
+      "base_damage": 7,
+      "durability": 3,
+      "prefab_key": "Paper/study_eraser",
+      "is_high_value": false,
+      "knockback_force": 4,
+      "display_name": "巨型粉蓝橡皮擦",
+      "tags": [
+        1
+      ],
+      "stamina_throw_cost": 2,
+      "id": 2303,
+      "category": 2
+    },
+    {
+      "id": 2401,
+      "code": "laser_pointer",
+      "display_name": "激光笔",
+      "category": 1,
+      "durability": 1,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 2.0,
+      "knockback_force": 3.0,
+      "tags": [
+        1
+      ],
+      "icon_key": "Icons/item_laser",
+      "prefab_key": "Greybox/Item_LaserPointer"
+    },
+    {
+      "id": 2402,
+      "code": "magnetic_balloon",
+      "display_name": "磁力自爆气球",
+      "category": 1,
+      "durability": 1,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 4,
+      "knockback_force": 20,
+      "tags": [
+        1
+      ],
+      "icon_key": "Icons/magnetic_balloon",
+      "prefab_key": "Greybox/magnetic_balloon"
+    },
+    {
+      "id": 2403,
+      "code": "plunger",
+      "display_name": "马桶搋子",
+      "category": 2,
+      "durability": 3,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 5,
+      "knockback_force": 3,
+      "tags": [
+        1
+      ],
+      "icon_key": "Icons/plunger",
+      "prefab_key": "Greybox/plunger"
+    },
+    {
+      "id": 2205,
+      "code": "squirrel_chestnut",
+      "display_name": "香脆小松果",
+      "category": 1,
+      "durability": 1,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 2,
+      "knockback_force": 1,
+      "tags": [
+        6
+      ],
+      "icon_key": "Icons/food_2203",
+      "prefab_key": "Paper/Food_2203"
+    },
+    {
+      "id": 2501,
+      "code": "super_glue",
+      "display_name": "强力胶水",
+      "category": 1,
+      "durability": 1,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 0,
+      "knockback_force": 0,
+      "tags": [
+        1
+      ],
+      "icon_key": "Paper/ItemBattle/Batch1/Item_2501",
+      "prefab_key": "ItemBattle/QSlot"
+    },
+    {
+      "id": 2502,
+      "code": "taser_gun",
+      "display_name": "电击枪",
+      "category": 1,
+      "durability": 1,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 0,
+      "knockback_force": 0,
+      "tags": [
+        1
+      ],
+      "icon_key": "Paper/ItemBattle/Batch1/Item_2502",
+      "prefab_key": "ItemBattle/QSlot"
+    },
+    {
+      "id": 2503,
+      "code": "sky_rocket",
+      "display_name": "冲天小火箭",
+      "category": 1,
+      "durability": 1,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 0,
+      "knockback_force": 0,
+      "tags": [
+        1
+      ],
+      "icon_key": "Paper/ItemBattle/Batch1/Item_2503",
+      "prefab_key": "ItemBattle/QSlot"
+    },
+    {
+      "id": 2504,
+      "code": "tnt",
+      "display_name": "TNT 炸药包",
+      "category": 1,
+      "durability": 1,
+      "stamina_throw_cost": 1,
+      "is_high_value": true,
+      "base_damage": 0,
+      "knockback_force": 0,
+      "tags": [
+        1
+      ],
+      "icon_key": "Paper/ItemBattle/Batch1/Item_2504",
+      "prefab_key": "ItemBattle/QSlot"
+    },
+    {
+      "id": 2505,
+      "code": "mousetrap",
+      "display_name": "捕鼠夹",
+      "category": 1,
+      "durability": 1,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 0,
+      "knockback_force": 0,
+      "tags": [
+        1
+      ],
+      "icon_key": "Paper/ItemBattle/Batch1/Item_2505",
+      "prefab_key": "ItemBattle/QSlot"
+    },
+    {
+      "id": 2506,
+      "code": "smoke_bomb",
+      "display_name": "烟雾弹",
+      "category": 1,
+      "durability": 1,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 0,
+      "knockback_force": 0,
+      "tags": [
+        1
+      ],
+      "icon_key": "Paper/ItemBattle/Batch2/Item_2506",
+      "prefab_key": "ItemBattle/QSlot"
+    },
+    {
+      "id": 2507,
+      "code": "fishing_net",
+      "display_name": "大渔网",
+      "category": 1,
+      "durability": 1,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 0,
+      "knockback_force": 0,
+      "tags": [
+        1
+      ],
+      "icon_key": "Paper/ItemBattle/Batch2/Item_2507",
+      "prefab_key": "ItemBattle/QSlot"
+    },
+    {
+      "id": 2508,
+      "code": "bumper_car",
+      "display_name": "碰碰小汽车",
+      "category": 1,
+      "durability": 1,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 0,
+      "knockback_force": 0,
+      "tags": [
+        1
+      ],
+      "icon_key": "Paper/ItemBattle/Batch2/Item_2508",
+      "prefab_key": "ItemBattle/QSlot"
+    },
+    {
+      "id": 2509,
+      "code": "water_gun",
+      "display_name": "高压水枪",
+      "category": 1,
+      "durability": 1,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 0,
+      "knockback_force": 0,
+      "tags": [
+        1
+      ],
+      "icon_key": "Paper/ItemBattle/Batch2/Item_2509",
+      "prefab_key": "ItemBattle/QSlot"
+    },
+    {
+      "id": 2510,
+      "code": "giant_snowball",
+      "display_name": "可控大雪球",
+      "category": 1,
+      "durability": 1,
+      "stamina_throw_cost": 1,
+      "is_high_value": false,
+      "base_damage": 0,
+      "knockback_force": 0,
+      "tags": [
+        1
+      ],
+      "icon_key": "Paper/ItemBattle/Batch2/Item_2510",
+      "prefab_key": "ItemBattle/QSlot"
+    }
+  ]
+}

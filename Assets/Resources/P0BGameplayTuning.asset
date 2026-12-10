@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 770c593fa3d0f074e81f0eb5e5772dbb, type: 3}
+  m_Name: P0BGameplayTuning
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaAnimals.Config.P0BGameplayTuning
+  SleepHealInterval: 0.5
+  SleepHealFraction: 0.2
+  BallMaxScale: 1.6
+  BallGrowthRate: 0.055
+  BallSpeed: 17
+  BallDamage: 14
+  BallKnockback: 13
+  BallRebuildTime: 1.2
+  BeetleExposedDamage: 1.25
+  CatThreatRadius: 3.5
+  CatGaugeRate: 34
+  CatHitGauge: 25
+  CatPulseRadius: 3.2
+  CatPulseForce: 15
+  CatRecoil: 6
+  CatCooldown: 2
+  CatPulseStun: 0.25
+  CatBuryDuration: 1.5
+  CatLitterMoundDuration: 3
+  GullDuration: 0.45
+  GullSpeed: 13
+  GullHeight: 0.65
+  GullCooldown: 4
+  GullMissStuck: 0.8
+  GullImpactDamage: 6
+  GullImpactForce: 3
+  FoodGroundCap: 2
+  FoodInterval: 11
+  FoodTelegraph: 1.5
+  ChairHealInterval: 0.5
+  ChairHealPerSecond: 6
+  ChairStaminaPerTick: 1
+  ChairStun: 0.8
+  ChairCooldown: 5

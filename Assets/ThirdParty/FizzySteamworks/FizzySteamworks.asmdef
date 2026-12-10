@@ -1,0 +1,26 @@
+{
+  "name": "FizzySteamworks",
+  "references": [
+    "Mirror",
+    "com.rlabrecque.steamworks.net"
+  ],
+  "includePlatforms": [
+    "Editor",
+    "LinuxStandalone64",
+    "macOSStandalone",
+    "WindowsStandalone32",
+    "WindowsStandalone64"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "ENABLE_MIRROR",
+    "ENABLE_STEAMWORKS",
+    "ENABLE_FIZZY_STEAMWORKS"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

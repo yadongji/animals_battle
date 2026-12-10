@@ -1,0 +1,52 @@
+阶段 2 Steam 好友 P2P 接入与好友内测说明
+
+启动场景：Assets/Scenes/Phase1Greybox.unity
+Unity：6000.3.29f1，Windows x64，测试 AppID：480。
+
+三步好友开黑
+1. 通过菜单 ArenaAnimals/Build Windows Steam Friends Test ZIP (AppID 480) 打包。
+   分发 Builds/SteamFriendsTest-480.zip，解压保留完整目录。每位好友先运行 Steam、登录不同账号，再打开 ArenaAnimals.exe。
+2. 房主保持“建房：Steam 好友 P2P”，点击创建房间；在准备大厅点击“邀请 Steam 好友”。
+   好友在已运行游戏时接受聊天邀请，自动加入大厅；也可由房主复制数字房间码，好友粘贴到加入栏。
+3. 各自选动物、客机准备，房主选地图并开始。3 轮结束后房主点击返回准备大厅，保持连接继续换图重开。
+
+本机 / 局域网调试
+入口建房模式按钮可切换“建房：KCP 本机 / 局域网”。ArenaTransportBootstrap.PreferSteam=false 也可固定 KCP。
+命令行 -arenaForceKcp 强制建房使用 KCP；加入栏填 IP/IP:port 始终走 KCP，不会把 IP 发给 Steam Sockets。
+Editor + EXE 同机双开请使用 KCP 和 127.0.0.1。真实 Steam P2P 客机验证需要另一 Steam 账号。
+-arenaNoSteam 完全跳过 Steam API，用于离线自动化。正常无 Steam 进程、初始化被拒绝或原生 DLL 缺失均自动回退 KCP。
+初始化结果可读取 SteamRuntimeContext.StartupStatus；失效 API 不执行 RunCallbacks 或 Shutdown。
+切换模式只作用于下一间房，不会替换战斗中正在使用的 Transport。
+
+Steam 邀请与冷启动
+GameLobbyJoinRequested_t 和 +connect_lobby <LobbyID> 均接入同一 JoinLobby 流程。
+读取并校验 Game= ArenaAnimals、Protocol=arena-steam-v1、HostAddress 与 LobbyOwner 一致后，才连接房主 SteamID。
+AppID 480 是共用 Spacewar 测试应用，Steam 的未启动程序拉起路径不由本 ZIP 注册。
+测试 480 时双方先打开本 EXE 再接受邀请最稳定；如收到邀请时未开游戏，先手动打开 EXE 后填房间码，或使用 +connect_lobby 参数。
+正式 AppID 发布后，需要在 Steamworks 后台把启动项配置为本游戏 EXE，聊天冷启动才能按正式分发路径拉起本游戏。
+覆盖界面不可用时，邀请按钮会提示使用房间码；自动化从不向好友发送邀请。
+
+传输与生命周期
+SteamRuntimeContext：单一 Steam API 所有者，缓存 SteamID/昵称，服务 Tick 驱动回调，停传输/退 Lobby 后才关闭 API。
+SteamLobbyCoordinator：FriendsOnly、最多 5 人；先创建并发布元数据，再启动 Mirror Host。
+异步请求取消后保留回调清理迟到的成功结果，防止隐藏 Lobby 泄漏；超时提示可回到 KCP。
+MirrorSteamLobbyProtocol：可选 ISteamLobbyService 能力接口；连接绑定的可靠昵称消息仅更新发送方自己的真人槽位。
+返回准备大厅不退 Steam Lobby；离房、断线、退出会 LeaveLobby。房主失联后保持原有安全回入口流程。
+ArenaTransportBootstrap：唯一 Transport 选择位置；现代 Fizzy SteamNetworkingSockets，保留 KCP 实例和已有测试端口。
+MultiplayerSessionController、战斗/选牌、快照/事件协议和 Lua 玩法不依赖 Steam SDK。
+成就通过 SteamAchievementSink 对接已有 ISteamAchievementSink；480 不认识本游戏成就时静默失败，本地奖状照常保存。
+
+构建与依赖
+Assets/ThirdParty/Steamworks.NET：官方 2025.165.0，保留原版 MIT 许可及匹配原生库。
+Assets/ThirdParty/FizzySteamworks：官方 6.0.1；局部补丁见同目录 ARENA_PATCHES.txt。
+SteamWindowsBuildPackaging 对所有 Windows x64 构建输出匹配的 steam_api64.dll、无 BOM 的 steam_appid.txt=480 到 EXE 同级。
+Steam 好友 ZIP 菜单要求 ENABLE_MIRROR、ENABLE_STEAMWORKS、ENABLE_FIZZY_STEAMWORKS 全开；当前默认同时启用 ENABLE_XLUA。
+原有 Windows 单机与 MultiplayerTest KCP 构建菜单保留。
+
+验证边界
+可重复脚本：Tools/Verify-Steam-MacroCompile.ps1（7 组合）、Tools/Run-Steam-Fallback-Validation.ps1、
+Tools/Run-Overnight-Validation.ps1（25 套）、Tools/Run-LobbyNetwork-Validation.ps1、Tools/Run-PandaBossRoll-Network-Validation.ps1。
+真实单账号 Steam Host 测试：-arenaSteamLiveHost <输出目录>，验证 Valve Lobby、元数据、Steam Sockets、昵称、回大厅、退房、KCP 切换与空闲收发 0 GC。
+回退测试：-arenaSteamFallbackSmoke <输出目录>，验证无 API 的 KCP 开房/回大厅/退出，以及回调空转 1000 次 0 分配。
+测试结果与源文件/构建哈希见 Artifacts/steam-p2p-validation/。
+真实两账号跨网互殴、邀请对端实际接收、3~5 台电脑的延迟体验，需要按前三步用不同电脑/账号补验；本机单账号结果不代表这些验收已完成。

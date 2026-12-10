@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a15fd9d31c121a47a655ece3d925150, type: 3}
+  m_Name: Default_1001
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaAnimals.Presentation.AnimalSkinProfile
+  SkinId: default_1001
+  DisplayName: "\u9ED8\u8BA4 \xB7 1001"
+  AnimalConfigId: 1001
+  OverrideBodyTex: {fileID: 0}
+  OverrideFaces: {fileID: 0}
+  Override3DModelPrefab: {fileID: 0}
+  LayeredParts: {fileID: 11400000, guid: 8d7481bab2ca2fd40ba0f07e9a6368ba, type: 2}
+  WalkBounceScale: 1
+  SquashScale: 1
+  SlotOverrides: []

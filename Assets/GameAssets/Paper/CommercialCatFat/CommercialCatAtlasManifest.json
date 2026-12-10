@@ -1,0 +1,255 @@
+{
+    "BodySource": "ArtReferences/Cat/Skins/FatOrange/Cat_Cel_CharacterSheet_v1.png",
+    "FaceSource": "ArtReferences/Cat/Skins/FatOrange/Cat_Cel_HeadExpressions_8_v1.png",
+    "LeftPupilUV": {
+        "x": 0.3587808907032013,
+        "y": 0.42361587285995486
+    },
+    "RightPupilUV": {
+        "x": 0.6500368118286133,
+        "y": 0.41175615787506106
+    },
+    "Parts": [
+        {
+            "Name": "Head_Blank",
+            "SourceRect": {
+                "x": 758,
+                "y": 79,
+                "width": 371,
+                "height": 312
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "HairTuft",
+            "SourceRect": {
+                "x": 777,
+                "y": 394,
+                "width": 114,
+                "height": 95
+            },
+            "Width": 260,
+            "Height": 222,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Belly",
+            "SourceRect": {
+                "x": 1143,
+                "y": 47,
+                "width": 485,
+                "height": 378
+            },
+            "Width": 1002,
+            "Height": 788,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "ArmL",
+            "SourceRect": {
+                "x": 844,
+                "y": 455,
+                "width": 208,
+                "height": 221
+            },
+            "Width": 448,
+            "Height": 474,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "ArmR",
+            "SourceRect": {
+                "x": 1094,
+                "y": 455,
+                "width": 207,
+                "height": 222
+            },
+            "Width": 446,
+            "Height": 476,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "LegL",
+            "SourceRect": {
+                "x": 828,
+                "y": 703,
+                "width": 188,
+                "height": 203
+            },
+            "Width": 408,
+            "Height": 438,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "LegR",
+            "SourceRect": {
+                "x": 1145,
+                "y": 706,
+                "width": 182,
+                "height": 203
+            },
+            "Width": 396,
+            "Height": 438,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Tail",
+            "SourceRect": {
+                "x": 1378,
+                "y": 454,
+                "width": 262,
+                "height": 442
+            },
+            "Width": 556,
+            "Height": 916,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_Normal",
+            "SourceRect": {
+                "x": 38,
+                "y": 88,
+                "width": 380,
+                "height": 346
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_SlapAttack",
+            "SourceRect": {
+                "x": 443,
+                "y": 88,
+                "width": 379,
+                "height": 349
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_LaserHypnosis",
+            "SourceRect": {
+                "x": 848,
+                "y": 88,
+                "width": 379,
+                "height": 346
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_Exhausted",
+            "SourceRect": {
+                "x": 1254,
+                "y": 88,
+                "width": 380,
+                "height": 382
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_HissSpike",
+            "SourceRect": {
+                "x": 38,
+                "y": 514,
+                "width": 379,
+                "height": 364
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_DizzyHollow",
+            "SourceRect": {
+                "x": 472,
+                "y": 514,
+                "width": 321,
+                "height": 361
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_HeadacheSquint",
+            "SourceRect": {
+                "x": 849,
+                "y": 514,
+                "width": 378,
+                "height": 360
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_CrushedBlank",
+            "SourceRect": {
+                "x": 1254,
+                "y": 514,
+                "width": 380,
+                "height": 360
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        }
+    ],
+    "Matte": "Exterior-connected beige only; enclosed cream and white sticker borders retained"
+}

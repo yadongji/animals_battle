@@ -1,0 +1,17 @@
+M3 摸鱼币与搞笑衣帽间
+
+入口右侧「搞笑衣帽间」，联机准备大厅左下角也有入口。纸板小皇冠免费，博士方帽 120 币，粉色大蝴蝶结 150 币，头顶咸鱼干 200 币；已拥有物品再次佩戴不扣币，可卸下。
+
+规则在 Assets/LuaScripts/UI/UI_Wardrobe.lua：冠军 100 币，其他参与者 50 币，每个奖状 30 币。奖状数量取本局新成就数量与领奖台有效奖状数量的较大值，避免同一份奖状重复计算；已有成就玩家本局再次获得领奖台奖状也可得到奖励。只在真实三轮 MatchSummary 发奖，实验室预览不发币。并列最高积分沿用现有并列冠军规则。
+
+ArenaWardrobeSystem 只负责本地账户 JSON、事件桥和 LuaFunction 调用；文件是 Application.persistentDataPath/arena_wardrobe.json。写入使用独占锁、同目录唯一临时文件、File.Replace 与 .bak，重复比赛收据不会重复入账，失败不显示虚假的扣款/到账。最近 16 个收据有界保存。Steam 不在线也能使用，不上传余额，不依赖服务器。
+
+测试用 -arenaWardrobeTestPath 独立路径；若未给出但有 -arenaAchievementTestPath，则使用同目录 arena_wardrobe.json。所有回归与双开检查不会污染真实账户存档。
+
+网络：新增可选 IWardrobeNetService，不改变原 INetService 的方法签名。可靠 ClientLobbyHatMsg 由连接映射到自己的槽位，房主校验 HatId 0..4；LobbySlot、EntitySnapshot、PodiumRemainsSnapshot 用 byte HatId 传递外观。加入、换轮、回大厅和残躯领奖台都保留头饰。金钱和所有权是本地外观存档，房主只验证外观 ID 与所属连接，不影响竞技数值。
+
+AnimalHatVisual 跟随 PaperBillboardVisual 的真实头顶，健康条自动避让；其节点独立于被替换的模型，四种帽子首次使用时预建，之后切换与 LateUpdate 复用。熊猫肉球滚动期间暂藏头饰，结束自动恢复；最终滚动残躯仍保存所选头饰。静态领奖台按已冻结头部的 HeadCrownY 对齐，不用整张 PNG 的透明画布高度。
+
+实验室新增四种头饰外观预览，不解锁、不扣钱、不领奖；切换角色仍默认使用账户所选外观。
+
+自动化：WardrobeSmokeCheck 覆盖购买、重复发奖、存档、五物种全部 20 种帽子组合、健康条避让、零碰撞、500 次零 GC 跟随、换皮、紧凑快照、实际三轮结算和领奖台。真实 KCP 对局同时验证双人皇冠与离线钱包发奖。

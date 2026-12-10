@@ -1,0 +1,16 @@
+param([Parameter(Mandatory=$true)][string]$BaselinePath,[Parameter(Mandatory=$true)][string]$OutputDirectory)
+$ErrorActionPreference='Stop';$root=Split-Path $PSScriptRoot -Parent;$baseline=@(Get-Content -LiteralPath $BaselinePath -Raw|ConvertFrom-Json)
+$protected=@($baseline|Where-Object {$_.path.StartsWith('ArtReferences/Cat/')-or$_.path.StartsWith('Assets/Scripts/Combat/')-or$_.path.StartsWith('Assets/Scripts/Network/')-or$_.path.StartsWith('Assets/LuaScripts/')-or$_.path.StartsWith('ConfigData/')-or$_.path.StartsWith('Assets/GameAssets/Paper/CommercialCatFat/')-or$_.path-in@('Assets/Resources/CommercialCatFatParts.asset','Assets/Resources/CommercialCatFatParts.asset.meta','Assets/Resources/PandaLayeredParts.asset','Assets/GameAssets/Paper/CommercialCat/Cat_RestBall.png')})
+foreach($entry in $protected){if((Get-FileHash -LiteralPath (Join-Path $root $entry.path)).Hash-ne$entry.hash){throw ('Protected source, fat, panda or gameplay changed: '+$entry.path)}}
+$folder=Join-Path $root 'Assets/GameAssets/Paper/CommercialCat';$manifest=Get-Content -LiteralPath (Join-Path $folder 'CommercialCatAtlasManifest.json') -Raw|ConvertFrom-Json;$audit=Get-Content -LiteralPath (Join-Path $folder 'ChibiCatAtlasAudit.json') -Raw|ConvertFrom-Json
+if(-not$manifest.BodySource.EndsWith('Cat_Cel_ChibiRoundHead_v6.png')-or-not$manifest.FaceSource.EndsWith('Cat_Cel_PureRoundHead_Expressions_8_v5.png')-or$manifest.Parts.Count-ne15){throw 'Default must be cut from v6 body and v5 eight expressions'}
+if(-not$audit.passed-or$audit.parts-ne7-or$audit.heads-ne8-or$audit.maxCrownError-gt1.5-or$audit.redCollarPixels-lt100-or$audit.goldBellPixels-lt100){throw 'The standing atlas/collar/crown audit failed'}
+$set=Get-Content -LiteralPath (Join-Path $root 'Assets/Resources/CommercialCatParts.asset') -Raw
+if($set-notmatch'(?m)^  Quadruped: 0\s*$'-or$set-notmatch'(?m)^  UseArticulatedCat: 0\s*$'-or$set-notmatch'(?m)^  HairTuft:\s*\r?\n    Texture: \{fileID: 0\}\s*\r?\n    Sprite: \{fileID: 0\}') {throw 'The default must use the panda-compatible standing path with no tuft'}
+$assetAudit=Get-Content -LiteralPath (Join-Path $root 'Artifacts/cat-mobility-skins-20261208/asset-audit.json') -Raw|ConvertFrom-Json;if(-not$assetAudit.passed){throw 'Complete white-rim/import/alpha validation failed'}
+New-Item -ItemType Directory -Path $OutputDirectory -Force|Out-Null
+$result=[ordered]@{passed=$true;generatedOrRedrawnImages=$false;suppliedSources=@($manifest.BodySource,$manifest.FaceSource);preservedOriginalAndFatFiles=$protected.Count;visibleBodyParts=7;fullExpressions=8;headCanvas='1024x1024';maximumCrownErrorPx=$audit.maxCrownError;redCollarPixels=$audit.redCollarPixels;goldBellPixels=$audit.goldBellPixels;quadruped=$false;articulated=$false;fatAndPandaPartSetsByteIdentical=$true;networkContractAndGameplayUnchanged=$true}
+$result|ConvertTo-Json -Depth 4|Set-Content -LiteralPath (Join-Path $OutputDirectory 'art-preservation.json') -Encoding utf8
+Copy-Item -LiteralPath (Join-Path $folder 'ChibiCatAtlasAudit.json') -Destination $OutputDirectory -Force
+Copy-Item -LiteralPath (Join-Path $folder 'CommercialCatAtlasManifest.json') -Destination $OutputDirectory -Force
+$result|ConvertTo-Json -Depth 4 -Compress

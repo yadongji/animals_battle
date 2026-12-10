@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 702c0865e14d56e4db612449e3c5025d, type: 3}
+  m_Name: AnimalVisualCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaAnimals.Presentation.AnimalVisualCatalog
+  Animals:
+  - AnimalConfigId: 1001
+    AnimalPrefab: {fileID: 1284004889243199922, guid: 8a7b71cf0c5423d47b5552ede43946e1, type: 3}
+  - AnimalConfigId: 1002
+    AnimalPrefab: {fileID: 2704468644035481208, guid: 1644cdbec4865924d9e7e262aad3bb7b, type: 3}
+  - AnimalConfigId: 1003
+    AnimalPrefab: {fileID: 3063702269044816919, guid: 5f7080a1e90637e439eb67ded79a4a78, type: 3}
+  - AnimalConfigId: 1004
+    AnimalPrefab: {fileID: 2482796896614892996, guid: 634bd4eba84922f4483a284d55453116, type: 3}
+  - AnimalConfigId: 1005
+    AnimalPrefab: {fileID: 6530978629205764230, guid: b39ad58db86b87348ba6166110efdf6e, type: 3}

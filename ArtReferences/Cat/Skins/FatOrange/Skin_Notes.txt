@@ -1,0 +1,9 @@
+未来皮肤：大橘为重
+动物：1004 哈基米
+
+本目录保存 2026-12-08 更换默认原画前的胖大橘设计：
+Cat_Cel_CharacterSheet_v1.png — 8 部件身体原图
+Cat_Cel_HeadExpressions_8_v1.png — 8 格全头表情原图
+
+两张 PNG 及旧提示词以原始字节复制，SHA-256 见 ArchiveManifest.json。
+仅归档参考素材；尚未注册衣帽间皮肤、重新切图或改变 Unity 资源绑定。

@@ -1,0 +1,22 @@
+Upstream: Chykary/FizzySteamworks, tag FizzySteamworks-6.0.1, MIT license retained.
+Steamworks.NET: rlabrecque/Steamworks.NET, tag 2025.165.0, matching native binaries retained.
+
+Arena changes:
+- FizzySteamworks.asmdef: reference assembly names rather than external package GUIDs;
+  require ENABLE_MIRROR && ENABLE_STEAMWORKS && ENABLE_FIZZY_STEAMWORKS.
+  All vendored C# files also have the same explicit outer preprocessor guard.
+- NextCommon: allocate send/receive byte buffers and receive pointer array at construction;
+  pin send buffer once per session; preserve trailing channel byte wire format.
+  Read the first two native message fields without PtrToStructure; always release the native message.
+- NextClient: main-thread timeout; filter status callbacks by connection handle;
+  no Task timeout/cancellation race; repeated disconnect is safe; receive only after Connected.
+- NextServer: reuse connection-list/pointer/receive buffers, remove LINQ ToList from hot paths;
+  close all peer sockets on shutdown; ignore data for disconnected peers; reject an invalid listen socket.
+- BidirectionalDictionary: CopyFirstKeysTo populates an existing list without interface enumeration boxing.
+- FizzySteamworks: pass ArraySegment directly to modern NextClient/NextServer;
+  reserve one byte of the Steam packet limit for the channel trailer.
+  Legacy SteamNetworking path is retained upstream for compatibility; Arena always selects the modern path.
+
+Mirror Unbatcher.AddBatch synchronously copies its input into a pooled writer; reusing receive memory after the callback returns is safe.
+No changes to the game message format, authority model, physics or Lua bindings.
+Discrete connection/SDK callbacks can allocate inside upstream Steamworks.NET; no new per-frame idle allocations are introduced.

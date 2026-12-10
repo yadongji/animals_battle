@@ -1,0 +1,42 @@
+M1 商用大橘猫 / 极速猫猫拳 / 蹬脸跳 / 激光笔
+
+美术来源与重切
+两张原图由内置 imagegen 按熊猫参考风格生成，保存在 ArtReferences/Cat/。
+Generation_Prompts_v1.txt 与 Headache_Refinement_Prompt_v1.txt 记录完整提示词。
+身体图右侧拆出 8 件，表情图按 2 行 x 4 列拆出 8 张 1024 完整头。
+离线流程复用熊猫 exterior flood keying，保留白贴纸边、橘色毛发与封闭奶油白区域；按双耳尖做旋转、缩放与平移注册。
+菜单：ArenaAnimals / Commercial Cat / Extract Atlases And Apply Default Skin。
+未来精绘覆盖两张同名原图并保持排版后，点同一菜单即可重切；绑定和装配坐标由 Authoring 一并更新。
+默认套件：Assets/Resources/CommercialCatParts.asset -> Skins/Default_1004.asset。
+
+Inspector 参数
+1. Resources/CatCombatTuning.asset
+   SlapDebounce=0.11；OverloadWindow=1.2；OverloadDuration=1.8；InstinctRange=1.55。
+   KickCooldown=3.5；EmptyHopCooldown=1.2；KickDamage=9；KickForce=10；KickStun=0.35。
+   KickSpeed / KickUpSpeed 与 ReboundSpeed / ReboundUpSpeed 分别控制前扑和反向弹跳。
+   LaserRange=7.5；LaserWindup=0.15；LaserSpeedMultiplier=1.35；LaserTurnAngle=75；LaserSkidDuration=0.25。
+2. Resources/ArenaTuning.asset
+   原 MeleeReach=2 仍作为兼容的全局倍率基准。
+   默认物种实际距离：熊猫 2.35、猫 2.05、其余 1.8；AnimalCombatRhythms 中每行 MeleeReach=0 时使用默认值，也可单独覆盖。
+   哈基米手持武器继续使用原物种 CD；空手只受 0.11s 防抖及三拍累瘫约束。
+3. Resources/CommercialCatParts.asset
+   Quadruped 启用四脚层级；UprightHeadPosition / UprightBellyPosition / UprightShoulderL/R 控制持物直立装配。
+   ArmL/R 的 ShoulderUV 固定肩部，宽度不膨胀、纵向伸展上限 1.28；身体与头顶挂点随实际姿态刷新。
+4. ConfigData/Datas/animals.json：1004 item_throw_speed_multiplier=0.85。
+   LuaScripts/Combat/AnimalRules.lua 在道具伤害规则中只结算一次 0.75x，回血和专属食物判定仍走原流程。
+
+操作与联机
+E 拾取/抓人/交互；空手左键交替猫猫拳；空格在两倍实际近战距离内蹬脸后反跳，无目标则原地炸毛小跳。
+激光笔 ID=2401，在经典圆盘和学习桌稀疏道具池中生成；持笔按住左键用鼠标/镜头瞄准地面，右键仍可蓄力投出。
+红点与动作由 Host 决定；客机发送 AttackHeld / 地面瞄点，只渲染 Host 的激光与猫动作快照。
+本次扩展了输入与快照字段，联机双方应使用同一版本好友包。
+原满应激自动防御哈气、刨猫砂、食物、抓扔、围墙弹射和肉鸽钩子保留。
+
+三分钟手测
+1. Play -> 角色喜剧实验室 -> 1004 哈基米：循环步态，观察四脚低伏、尾巴与呆毛；分别拿折凳、榴莲和举人，观察直立抓握与丢下后回四脚；点揣手面包团子。
+2. 点“猫猫拳 · 三连拍后累瘫”和“后脚蹬脸借力跳”：看左右爪从上向下拍、第三掌后翻白眼吐舌与蒸汽，再看后脚印与反向后空翻。
+3. 点“激光红点 · 追逐急刹打滑”：观察黑洞瞳、扭屁股蓄力、红点急转后的白烟刹车；在真实战斗中换另一只动物持激光笔按住左键诱导朋友的猫。
+
+自动化
+CommercialCatSmokeCheck 覆盖分层与 8 张全头、四脚/持物/举人/摸鱼团子、肩关节、物种距离、极速三拍、累瘫、范围蹬脸、Lua 持物制衡、激光转向、0 GC 与领奖台复制。
+真实 KCP OvernightNetworkSmokeCheck 使用客机的真实左键保持输入控制红点，验证 Host 打滑判定，以及纯客机的商业猫骨骼、黑瞳、累瘫和蹬脸演出。

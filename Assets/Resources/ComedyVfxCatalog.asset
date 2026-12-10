@@ -1,0 +1,355 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7ebb3a741bc19c41960f451f2391adb, type: 3}
+  m_Name: ComedyVfxCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaAnimals.Presentation.ComedyVfxCatalog
+  Slots:
+  - Slot: 0
+    Candidates:
+    - Name: "A \xB7 \u4E03\u5F69\u6CE2\u6D6A\u5F69\u8679"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 1
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 1
+      Duration: 1.2
+      PaperTint: {r: 0.42, g: 0.9, b: 0.13, a: 1}
+      PaperTintStrength: 0.72
+    - Name: "B \xB7 \u5DE8\u578B\u9AD8\u538B\u5F69\u8679"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 1
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 1.3
+      Duration: 1.2
+      PaperTint: {r: 0.42, g: 0.9, b: 0.13, a: 1}
+      PaperTintStrength: 0.72
+    - Name: "C \xB7 \u95EA\u661F\u5F69\u8679"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 1
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 0.9
+      Duration: 1.2
+      PaperTint: {r: 0.42, g: 0.9, b: 0.13, a: 1}
+      PaperTintStrength: 0.72
+    ActiveIndex: 0
+  - Slot: 1
+    Candidates:
+    - Name: "A \xB7 \u7ECF\u5178\u6F2B\u753B"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 0
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 1
+      Duration: 0.75
+      PaperTint: {r: 1, g: 0.65, b: 0.8, a: 1}
+      PaperTintStrength: 0
+    - Name: "B \xB7 \u5938\u5F20\u81A8\u80C0"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 0
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 1.3
+      Duration: 0.75
+      PaperTint: {r: 1, g: 0.65, b: 0.8, a: 1}
+      PaperTintStrength: 0
+    - Name: "C \xB7 \u62BD\u5E27\u5F39\u8DF3"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 0
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 0.9
+      Duration: 0.75
+      PaperTint: {r: 1, g: 0.65, b: 0.8, a: 1}
+      PaperTintStrength: 0
+    ActiveIndex: 0
+  - Slot: 2
+    Candidates:
+    - Name: "A \xB7 \u7ECF\u5178\u6F2B\u753B"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 3
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 1
+      Duration: 0.75
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    - Name: "B \xB7 \u5938\u5F20\u81A8\u80C0"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 3
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 1.3
+      Duration: 0.75
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    - Name: "C \xB7 \u62BD\u5E27\u5F39\u8DF3"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 3
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 0.9
+      Duration: 0.75
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    ActiveIndex: 0
+  - Slot: 3
+    Candidates:
+    - Name: "A \xB7 \u7ECF\u5178\u6F2B\u753B"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 1
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 1
+      Duration: 0.75
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    - Name: "B \xB7 \u5938\u5F20\u81A8\u80C0"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 1
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 1.3
+      Duration: 0.75
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    - Name: "C \xB7 \u62BD\u5E27\u5F39\u8DF3"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 1
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 0.9
+      Duration: 0.75
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    ActiveIndex: 0
+  - Slot: 4
+    Candidates:
+    - Name: "A \xB7 \u7ECF\u5178\u6F2B\u753B"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 1
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 1
+      Duration: 2
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    - Name: "B \xB7 \u5938\u5F20\u81A8\u80C0"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 1
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 1.3
+      Duration: 2
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    - Name: "C \xB7 \u62BD\u5E27\u5F39\u8DF3"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 1
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 0.9
+      Duration: 2
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    ActiveIndex: 0
+  - Slot: 5
+    Candidates:
+    - Name: "A \xB7 \u7ECF\u5178\u6F2B\u753B"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 0
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 1
+      Duration: 0.75
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0.18
+    - Name: "B \xB7 \u5938\u5F20\u81A8\u80C0"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 0
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 1.3
+      Duration: 0.75
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0.18
+    - Name: "C \xB7 \u62BD\u5E27\u5F39\u8DF3"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 0
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 0.9
+      Duration: 0.75
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0.18
+    ActiveIndex: 0
+  - Slot: 6
+    Candidates:
+    - Name: "A \xB7 \u7ECF\u5178\u6F2B\u753B"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 0
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 1
+      Duration: 0.75
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    - Name: "B \xB7 \u5938\u5F20\u81A8\u80C0"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 0
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 1.3
+      Duration: 0.75
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    - Name: "C \xB7 \u62BD\u5E27\u5F39\u8DF3"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 0
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 0.9
+      Duration: 0.75
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    ActiveIndex: 0
+  - Slot: 7
+    Candidates:
+    - Name: "A \xB7 \u7ECF\u5178\u6F2B\u753B"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 2
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 1
+      Duration: 0.75
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    - Name: "B \xB7 \u5938\u5F20\u81A8\u80C0"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 2
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 1.3
+      Duration: 0.75
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    - Name: "C \xB7 \u62BD\u5E27\u5F39\u8DF3"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 2
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 0.9
+      Duration: 0.75
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    ActiveIndex: 0
+  - Slot: 8
+    Candidates:
+    - Name: "A \xB7 \u7ECF\u5178\u6F2B\u753B"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 3
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 1
+      Duration: 1.5
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    - Name: "B \xB7 \u5938\u5F20\u81A8\u80C0"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 3
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 1.3
+      Duration: 1.5
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    - Name: "C \xB7 \u62BD\u5E27\u5F39\u8DF3"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 3
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 0.9
+      Duration: 1.5
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    ActiveIndex: 0
+  - Slot: 9
+    Candidates:
+    - Name: "A \xB7 \u7ECF\u5178\u6F2B\u753B"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 0
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 1
+      Duration: 4
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    - Name: "B \xB7 \u5938\u5F20\u81A8\u80C0"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 0
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 1.3
+      Duration: 4
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    - Name: "C \xB7 \u62BD\u5E27\u5F39\u8DF3"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 0
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 0.9
+      Duration: 4
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    ActiveIndex: 0
+  - Slot: 10
+    Candidates:
+    - Name: "A \xB7 \u7ECF\u5178\u6F2B\u753B"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 0
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 1
+      Duration: 0.45
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    - Name: "B \xB7 \u5938\u5F20\u81A8\u80C0"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 0
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 1.3
+      Duration: 0.45
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    - Name: "C \xB7 \u62BD\u5E27\u5F39\u8DF3"
+      CustomPrefab: {fileID: 0}
+      AttachPoint: 0
+      LocalOffset: {x: 0, y: 0, z: 0}
+      Scale: 0.9
+      Duration: 0.45
+      PaperTint: {r: 1, g: 1, b: 1, a: 1}
+      PaperTintStrength: 0
+    ActiveIndex: 0
+  PaperMaterial: {fileID: 2100000, guid: 1d73141d7dfe9a94fa900917d16da70e, type: 2}
+  QuadMesh: {fileID: 4300000, guid: d9b70425b6190b64a8260add11f7512f, type: 2}
+  RainbowMaterial: {fileID: 2100000, guid: 43976929e5451934b8ea77c062ce5030, type: 2}
+  RainbowVersion: 1
+  FallbackTextures:
+  - {fileID: 2800000, guid: b07c204c734c57b42866d5be34ba1dc2, type: 3}
+  - {fileID: 2800000, guid: 0901a43d5ac92644d87881ea8893bb2c, type: 3}
+  - {fileID: 2800000, guid: cf99c7fec72e3c44fb9861787a9bd3d4, type: 3}
+  - {fileID: 2800000, guid: 7692fa3621d9e3c4e8d912a6893efe66, type: 3}
+  - {fileID: 2800000, guid: c08e9fe598881394caf283da2d2f7b41, type: 3}
+  - {fileID: 2800000, guid: e1371aec73bd3a142806e6a52a49e0b9, type: 3}
+  - {fileID: 2800000, guid: 6e85611a852aeb64db78b22118b21c7f, type: 3}
+  - {fileID: 2800000, guid: 22b836bcdf44df6439720acbdc720209, type: 3}
+  - {fileID: 2800000, guid: 57eb206c225030340958b8cb5f9cabbb, type: 3}
+  - {fileID: 2800000, guid: efc8f9fe7f0b8c143aa6890ec6adb4ad, type: 3}
+  - {fileID: 2800000, guid: 6275e78b800c54545a3cff228365913e, type: 3}
+  - {fileID: 2800000, guid: d1f6dcc3a520484489c2cff6a7991a6a, type: 3}
+  - {fileID: 2800000, guid: f2db6157f2d32b04fa8a1449b93f16ac, type: 3}
+  - {fileID: 2800000, guid: bfaded3eeb0d5584fb2e3e886d967a27, type: 3}
+  - {fileID: 2800000, guid: 32e4eb3a340367248b901a0123a313f7, type: 3}
+  - {fileID: 2800000, guid: 847c75e59842a174c943752c6d2eea0e, type: 3}
+  - {fileID: 2800000, guid: f1cbb2260d876774b920fd9ccf52d73f, type: 3}
+  - {fileID: 2800000, guid: 183783e5cf6544c428f0d81e18fd3c65, type: 3}
+  - {fileID: 2800000, guid: 9a2f37e731c2f7a41801b4830584df15, type: 3}
+  - {fileID: 2800000, guid: 3c19b6b960bba294ab1141302f68235d, type: 3}
+  - {fileID: 2800000, guid: fdb27a829e6abb54b9bd2cdcffaca49b, type: 3}
+  - {fileID: 2800000, guid: 7b87c0db71158f649b46c5691418a94d, type: 3}
+  - {fileID: 2800000, guid: d41e574afa07bce48a0f7663da6e52e3, type: 3}
+  - {fileID: 2800000, guid: ff20dfdb7d9c29f4993116030044f31e, type: 3}
+  - {fileID: 2800000, guid: f6018ca54efdbfd48888b84d51cb67dc, type: 3}
+  - {fileID: 2800000, guid: fd46e71a5add1744ea66bed4ded73c1d, type: 3}
+  - {fileID: 2800000, guid: 6a92fae8cd68510499eb38e45c523f3a, type: 3}
+  - {fileID: 2800000, guid: eba166235d3a4854c91e5764d5544a85, type: 3}
+  - {fileID: 2800000, guid: ddd58b9c1b256c1488b32b0ab9b67152, type: 3}
+  - {fileID: 2800000, guid: 24af764572109f8418cc58921d1af15b, type: 3}
+  - {fileID: 2800000, guid: f849ab72a8290c34d9330284a47ee15b, type: 3}
+  - {fileID: 2800000, guid: 97e2e3a38553f464b8769a6e615865c0, type: 3}
+  - {fileID: 2800000, guid: caf1a59bb3cf32a4a9c5e93726dfcb68, type: 3}
+  CatLitterMoundTexture: {fileID: 2800000, guid: 204bbcc368e11844da9af8e6d2784d59, type: 3}
+  BurpBubblesTexture: {fileID: 2800000, guid: 61061d0eb5c433f4b9c452333c2157ca, type: 3}
+  StinkVomitTexture: {fileID: 2800000, guid: b187652c5a2b0c6478045248b4535c66, type: 3}
+  VisualPolishVersion: 1
+  PolishPaperMaterial: {fileID: 2100000, guid: c9b0fff771479c9499df5ee43b0f44fe, type: 2}

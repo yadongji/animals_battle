@@ -1,0 +1,240 @@
+{
+    "BodySource": "ArtReferences/Cat/Cat_Cel_ChibiRoundHead_v6.png",
+    "FaceSource": "ArtReferences/Cat/Cat_Cel_PureRoundHead_Expressions_8_v5.png",
+    "LeftPupilUV": {
+        "x": 0.3586433529853821,
+        "y": 0.5723646879196167
+    },
+    "RightPupilUV": {
+        "x": 0.6430058479309082,
+        "y": 0.5726968050003052
+    },
+    "Parts": [
+        {
+            "Name": "Head_Blank",
+            "SourceRect": {
+                "x": 668,
+                "y": 63,
+                "width": 275,
+                "height": 253
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Belly",
+            "SourceRect": {
+                "x": 985,
+                "y": 57,
+                "width": 340,
+                "height": 295
+            },
+            "Width": 712,
+            "Height": 622,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "ArmL",
+            "SourceRect": {
+                "x": 707,
+                "y": 373,
+                "width": 190,
+                "height": 182
+            },
+            "Width": 412,
+            "Height": 396,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "ArmR",
+            "SourceRect": {
+                "x": 944,
+                "y": 373,
+                "width": 191,
+                "height": 182
+            },
+            "Width": 414,
+            "Height": 396,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "LegL",
+            "SourceRect": {
+                "x": 721,
+                "y": 593,
+                "width": 154,
+                "height": 147
+            },
+            "Width": 340,
+            "Height": 326,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "LegR",
+            "SourceRect": {
+                "x": 974,
+                "y": 593,
+                "width": 161,
+                "height": 147
+            },
+            "Width": 354,
+            "Height": 326,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Tail",
+            "SourceRect": {
+                "x": 1198,
+                "y": 410,
+                "width": 123,
+                "height": 281
+            },
+            "Width": 278,
+            "Height": 594,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_Normal",
+            "SourceRect": {
+                "x": 50,
+                "y": 81,
+                "width": 274,
+                "height": 258
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_SlapAttack",
+            "SourceRect": {
+                "x": 385,
+                "y": 81,
+                "width": 273,
+                "height": 258
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_LaserHypnosis",
+            "SourceRect": {
+                "x": 718,
+                "y": 81,
+                "width": 274,
+                "height": 258
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_Exhausted",
+            "SourceRect": {
+                "x": 1052,
+                "y": 81,
+                "width": 274,
+                "height": 279
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_HissSpike",
+            "SourceRect": {
+                "x": 50,
+                "y": 448,
+                "width": 274,
+                "height": 249
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_DizzyHollow",
+            "SourceRect": {
+                "x": 386,
+                "y": 448,
+                "width": 271,
+                "height": 249
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_HeadacheSquint",
+            "SourceRect": {
+                "x": 692,
+                "y": 448,
+                "width": 326,
+                "height": 249
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_CrushedBlank",
+            "SourceRect": {
+                "x": 1052,
+                "y": 448,
+                "width": 275,
+                "height": 249
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        }
+    ],
+    "Matte": "Exterior-connected beige only; enclosed cream and white sticker borders retained"
+}

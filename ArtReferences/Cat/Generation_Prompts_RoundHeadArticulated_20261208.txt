@@ -1,0 +1,41 @@
+Mode: built-in image_gen. Four calls: head, parts, rest, head palette refinement. No CLI.
+
+
+1. Use case: stylized-concept. Production raster game sprite sheet, landscape 16:9, two rows of four equally spaced isolated full heads, no lettering or watermark.
+Create an ORIGINAL charming but hilariously irritable little orange street cat in classic 1950s Tom and Jerry hand inked flat cel animation style, consistent with the referenced panda's bold pure black elastic ink contours and opaque WHITE die-cut sticker rim. Background must be exactly flat solid warm beige #FBE7D0, no gradient, no shadows, no scene.
+CRITICAL new identity: the entire head is a very smooth round steamed-bun / egg-shaped silhouette with pudgy cheek meat. NO upright triangular ears, NO pointed ears sticking upward. Both ears are airplane ears flattened tightly sideways and backwards at approximately eye-brow level, short shallow horizontal rounded wedges tucked into the round head sides. Top of head a continuous smooth round dome, NO hair tuft. Soft pale warm CREAM ORANGE fur, fine light russet tabby forehead stripes, cream-white muzzle. Flat color only, at most one clean hard shadow, NO 3D, no fur rendering, no airbrush gradients.
+All 8 heads must keep precisely the same base size, frontal orientation, crown location, and bilateral horizontal airplane ear positions. Plenty of clean beige space between stickers. Each grid cell has one complete head, no detached items. Expressions may change eyes/mouth/inner cheek shape only (green sick face intentionally hollow).
+Row1 left-to-right:
+1 Normal: intense large jet-black eyes glaring directly at viewer under slightly lowered lids/brow, puffed cheeks, small tightly pursed annoyed crooked mouth; irresistibly punchable cocky street cat.
+2 SlapAttack: crafty victorious prank grin, sly crescent sideways eyes, large classic feline :3 curled mouth showing one tiny fang.
+3 LaserHypnosis: huge wide round eyes with enormous intensely scarlet-red pupils, bright red concentric target rings and tiny white glints, brain-empty little round mouth.
+4 Exhausted: rolled up white eyes, long pink tongue hanging out, big blue sweat drop, panting tired.
+Row2 left-to-right:
+5 HissSpike: same flattened ears even tighter, thin needle pupils, mouth wide with pointed cartoon teeth, furious hiss.
+6 DizzyHollow: pale sick green face with DEEPLY sunken inward cheeks, spiral eyes, tiny retching mouth.
+7 HeadacheSquint: squeezed > and < eyes, wide trembling wavy crying mouth, two big blue tears.
+8 CrushedBlank: pure white round empty eye sockets with absolutely NO black pupils, small startled mouth.
+Keep the smooth ROUND low airplane-ear identity unmistakable in ALL EIGHT. Match the original art quality but redesign the old tall ears completely. No words, numbers, borders or grid lines.
+
+2. Use case: stylized-concept. Game-ready articulated 2D animal parts atlas, 16:9 landscape.
+Input 1 is the REQUIRED NEW CAT IDENTITY: match its smooth round steamed-bun head, low flattened horizontal airplane ears, intense jet-black eyes and pursed grumpy mouth exactly. Input 2 is style reference for classic hand inked 1950s Tom and Jerry cel animation and opaque white die-cut sticker borders.
+Background absolutely flat single warm beige #FBE7D0; no gradients, NO shadows, no text, no watermark, no labels, no lines.
+Palette soft pale warm cream-orange fur (lighter and softer than saturated pumpkin), fine russet tabby stripes, cream-white muzzle/chest and little white-glove paw tips. Pure black bold ink, flat 2D colors with at most one hard-edged shadow; no 3D/rendering/texture.
+LEFT 44%: one complete small athletic slender orange cat with the NEW ROUND airplane-ear head, naturally FACING RIGHT +X, four paws on the same baseline, streamlined full chest, slim waist, powerful rounded hindquarters, long expressive striped tail curling left behind. NOT fat, NOT noodle-thin, NO long neck. Shoulder-to-head connection compact, little head firmly sits on chest. Near/far articulated forelegs and hindlegs clearly bend naturally.
+RIGHT 55%: EXACTLY SEVEN cleanly separated independent parts. Empty beige gaps, no overlap, all parts fully inside canvas:
+upper left of parts area (x48–69%,y5–35%): blank round airplane-ear head with cream muzzle but NO face features, matching input head dome and sideways ear positions, NO tall pointed ears, NO hair tuft.
+upper right (x72–98%,y5–35%): complete closed streamlined horizontal Torso, forechest right, rear left, no neck stump, no attached legs.
+middle left (x49–64%,y40–65%): NearFrontUpper, single upper foreleg segment, ORANGE, rounded fat shoulder tapering to elbow; the proximal shoulder TOP EDGE HAS NO BLACK LINE, just open same-color orange overlap area for seamless attachment to torso. Do not outline that top attachment.
+middle center (x68–81%,y40–65%): NearFrontLower, a long nimble forearm and white mitten paw pointing slightly right; smoothly rounded elbow cap.
+bottom left (x49–64%,y70–96%): NearHindThigh, a full strong orange thigh segment, hip TOP EDGE HAS NO BLACK LINE, open orange overlap area, narrowing to round knee.
+bottom center (x68–81%,y70–96%): NearHindShin, nimble shin with little white-glove rear paw pointing right, rounded knee cap.
+far right tall strip (x84–98%,y40–96%): long lively striped Tail curving upward, naturally attached from left hindquarters, no extra objects.
+Each part has an opaque pure white sticker edge, except the two seamless proximal shoulder/hip TOP attachment areas should remain unoutlined orange for overlapping into torso. Preserve large open round joint surfaces for rotation, no cut-off flat neck. All seven parts well spaced. The four limb segments will be reused for far side in engine; DO NOT draw extra duplicate legs or separate whole cat heads. No words, grid, symbols or shadow.
+
+3. Use case: precise-object-edit. Edit target Image 1 is the existing curled orange cat rest ball. Image 2 is the REQUIRED new smooth round airplane-ear cat identity; Image 3 is the REQUIRED soft pale cream-orange palette and cel style.
+Replace the curled cat's old pointy-ear head with the NEW ROUND STEAMED-BUN HEAD and low horizontal airplane ears firmly flattened sideways/back into its round cheeks. Absolutely NO tall triangular ears and no tuft sticking up. Half-lidded irritable wary street-cat eyes sleepily guarding surroundings, little tight annoyed cat mouth, cream-white muzzle, fine warm tabby forehead marks.
+Keep the original composition: whole cat comfortably tucked into a round snug fluffy-looking but FLAT 2D curled fur ball, long striped tail tightly wrapping along side and under chin, four paws entirely hidden. Small head lies low on front upper part of ball, consistent with new expression sheet. Use soft pale warm cream-orange fur matching Image 3 instead of highly saturated pumpkin orange.
+Pure 1950s Tom and Jerry hand inked 2D cel cartoon, bold black contours, simple flat shapes, maximum one hard-edged shadow, clean opaque pure WHITE die-cut sticker border. Center one complete curled cat with generous margin. Backdrop flat solid warm beige #FBE7D0, no gradient, no ground shadows, NO text or watermark. No props, no melon, no chair. Keep clean round restful silhouette and clear flattened airplane ears.
+
+4. Use case: precise-object-edit. Image 1 is EDIT TARGET, Image 2 is PALETTE REFERENCE ONLY.
+Change ONLY orange fur palette in Image 1 to the softer pale warm cream-orange fur of Image 2 (base about #FFC77F, russet stripes about #B96D28), no vivid pumpkin orange. Keep EXACTLY all eight expressions, every head position and scale, same round steamed-bun silhouette, same flattened low horizontal airplane ears, original ink outlines, eye/mouth details, red target pupils, white sticker rims, green sick face, background and 2x4 layout. Do not move any facial feature or ear. Strict flat hand-inked 1950s Tom and Jerry cel style, no texture or airbrush. Background must be one solid warm beige #FBE7D0, no vignette/gradient. No text or watermark. The only change is softer unified cream-orange palette; preserve scarlet LaserHypnosis pupils and the original round-head identity perfectly.

@@ -1,0 +1,15 @@
+param([string]$MainRoot='E:\大乱斗')
+$ErrorActionPreference='Stop';$stage=Split-Path $PSScriptRoot -Parent;$MainRoot=(Resolve-Path -LiteralPath $MainRoot).Path
+if($MainRoot-ne'E:\大乱斗'-or$stage-ne'E:\大乱斗-validation-tmp'){throw 'Unexpected publication roots'}
+$task='Artifacts/all-star-combat-20261208';$checkpoint=Join-Path $stage ($task+'/checkpoint');$overview=Get-Content (Join-Path $checkpoint 'overview.json') -Raw|ConvertFrom-Json
+if(-not$overview.passed-or$overview.runtimeSuites-ne31-or$overview.macroConfigurations-ne7-or$overview.unchangedGeneratedBindings-ne54){throw 'A complete green checkpoint is required'}
+$source=@(Get-Content (Join-Path $checkpoint 'source-manifest.json') -Raw|ConvertFrom-Json);$builds=@(Get-Content (Join-Path $checkpoint 'build-manifest.json') -Raw|ConvertFrom-Json);$fork=@{};foreach($entry in @(Get-Content (Join-Path $stage ($task+'/main-at-clone.json')) -Raw|ConvertFrom-Json)){$fork[$entry.path]=$entry.hash}
+foreach($entry in $source+$builds){if((Get-FileHash -LiteralPath (Join-Path $stage $entry.path)).Hash-ne$entry.hash){throw ('Validated source changed: '+$entry.path)}}
+foreach($entry in $source){$target=[IO.Path]::GetFullPath((Join-Path $MainRoot $entry.path));if(-not$target.StartsWith($MainRoot+'\',[StringComparison]::OrdinalIgnoreCase)){throw 'Source target escaped main project'};if(Test-Path -LiteralPath $target){$current=(Get-FileHash -LiteralPath $target).Hash;if($current-ne$entry.hash-and(-not$fork.ContainsKey($entry.path)-or$current-ne$fork[$entry.path])){throw ('Concurrent live edit: '+$entry.path)}}elseif($fork.ContainsKey($entry.path)){throw ('Live source was removed: '+$entry.path)}}
+# The initial edits were already in the shared main tree before the validation clone.
+# Only overwrite those exact known versions or files already matching the validated result.
+# No source/build backup directories are created.
+foreach($entry in $source+$builds){$target=[IO.Path]::GetFullPath((Join-Path $MainRoot $entry.path));if(-not$target.StartsWith($MainRoot+'\',[StringComparison]::OrdinalIgnoreCase)){throw 'Unsafe publish path'};New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force|Out-Null;Copy-Item -LiteralPath (Join-Path $stage $entry.path) -Destination $target -Force}
+foreach($entry in $source+$builds){if((Get-FileHash -LiteralPath (Join-Path $MainRoot $entry.path)).Hash-ne$entry.hash){throw ('Published hash differs: '+$entry.path)}}
+$destination=Join-Path $MainRoot ($task+'/checkpoint');New-Item -ItemType Directory -Path $destination -Force|Out-Null;foreach($item in Get-ChildItem -LiteralPath $checkpoint){Copy-Item -LiteralPath $item.FullName -Destination $destination -Recurse -Force}
+$result=[ordered]@{passed=$true;verifiedSourceFiles=$source.Count;verifiedBuildFiles=$builds.Count;backupsCreated=0;zipSha256=(Get-FileHash -LiteralPath (Join-Path $MainRoot 'Builds/SteamFriendsTest-480.zip')).Hash};$result|ConvertTo-Json -Depth 4|Set-Content (Join-Path $destination 'published.json') -Encoding utf8;$result|ConvertTo-Json -Compress

@@ -1,0 +1,262 @@
+[
+  {
+    "id": 3001,
+    "code": "pdd_shield",
+    "short_title": "拼多多体质",
+    "archetype": "Health",
+    "lua_script": "Card_PddShield",
+    "icon_key": "Icons/card_pdd",
+    "param1": 2.5,
+    "param2": 12
+  },
+  {
+    "id": 3002,
+    "code": "glass_vampire",
+    "short_title": "脆皮吸血鬼",
+    "archetype": "Health",
+    "lua_script": "Card_GlassVampire",
+    "icon_key": "Icons/card_vampire",
+    "param1": 0.6,
+    "param2": 1.5
+  },
+  {
+    "id": 3003,
+    "code": "overdraft_burst",
+    "short_title": "花呗提前透支",
+    "archetype": "Health",
+    "lua_script": "Card_OverdraftBurst",
+    "icon_key": "Icons/card_overdraft",
+    "param1": 4.0,
+    "param2": 1.5
+  },
+  {
+    "id": 3004,
+    "code": "battery_one_pct",
+    "short_title": "1%奇迹电量",
+    "archetype": "Health",
+    "lua_script": "Card_BatteryOnePct",
+    "icon_key": "Icons/card_battery1",
+    "param1": 0.15,
+    "param2": 3.0
+  },
+  {
+    "id": 3005,
+    "code": "chair_wholesaler",
+    "short_title": "折凳批发商",
+    "archetype": "Weapon",
+    "lua_script": "Card_ChairWholesale",
+    "icon_key": "Icons/card_chair",
+    "param1": 2.0,
+    "param2": 3.5
+  },
+  {
+    "id": 3006,
+    "code": "wesker_power",
+    "short_title": "威斯克大力王",
+    "archetype": "Weapon",
+    "lua_script": "Card_WeskerPower",
+    "icon_key": "Icons/card_thrower",
+    "param1": 2.0,
+    "param2": 12
+  },
+  {
+    "id": 3007,
+    "code": "bounce_split",
+    "short_title": "乱弹大分裂",
+    "archetype": "Weapon",
+    "lua_script": "Card_BounceSplit",
+    "icon_key": "Icons/card_split",
+    "param1": 2.0,
+    "param2": 0.0
+  },
+  {
+    "id": 3008,
+    "code": "disarm_strike",
+    "short_title": "空手夺白刃",
+    "archetype": "Weapon",
+    "lua_script": "Card_DisarmStrike",
+    "icon_key": "Icons/card_disarm",
+    "param1": 1.0,
+    "param2": 0.0
+  },
+  {
+    "id": 3009,
+    "code": "iron_stomach",
+    "short_title": "铁胃失灵",
+    "archetype": "Reaction",
+    "lua_script": "Card_IronStomach",
+    "icon_key": "Icons/card_ironstomach",
+    "param1": 15,
+    "param2": 1
+  },
+  {
+    "id": 3010,
+    "code": "all_durian",
+    "short_title": "万物皆榴莲",
+    "archetype": "Reaction",
+    "lua_script": "Card_AllDurian",
+    "icon_key": "Icons/card_alldurian",
+    "param1": 3.0,
+    "param2": 0.0
+  },
+  {
+    "id": 3011,
+    "code": "debt_contagion",
+    "short_title": "超级甩锅侠",
+    "archetype": "Reaction",
+    "lua_script": "Card_DebtContagion",
+    "icon_key": "Icons/card_contagion",
+    "param1": 1.0,
+    "param2": 0.0
+  },
+  {
+    "id": 3012,
+    "code": "dodge_banana",
+    "short_title": "边逃边留蕉",
+    "archetype": "Reaction",
+    "lua_script": "Card_BananaEscape",
+    "icon_key": "Icons/card_banana_trail",
+    "param1": 3,
+    "param2": 2101
+  },
+  {
+    "id": 3013,
+    "code": "lie_flat_turret",
+    "short_title": "躺平即正义",
+    "archetype": "Weakness",
+    "lua_script": "Card_LieFlatTurret",
+    "icon_key": "Icons/card_lieflat",
+    "param1": 1,
+    "param2": 2102.0
+  },
+  {
+    "id": 3014,
+    "code": "wall_spring",
+    "short_title": "弹簧防撞墙",
+    "archetype": "Weakness",
+    "lua_script": "Card_WallSpring",
+    "icon_key": "Icons/card_spring",
+    "param1": 10,
+    "param2": 18.0
+  },
+  {
+    "id": 3015,
+    "code": "giant_ego",
+    "short_title": "越打越膨",
+    "archetype": "Weakness",
+    "lua_script": "Card_GiantEgo",
+    "icon_key": "Icons/card_giant",
+    "param1": 0.1,
+    "param2": 6.0
+  },
+  {
+    "id": 3016,
+    "code": "rage_stamina",
+    "short_title": "红温体力怪",
+    "archetype": "Weakness",
+    "lua_script": "Card_RageStamina",
+    "icon_key": "Icons/card_stamina",
+    "param1": 2.0,
+    "param2": 2.0
+  },
+  {
+    "id": 3101,
+    "code": "active_super_glue",
+    "short_title": "强力胶水",
+    "archetype": "ActiveProp",
+    "lua_script": "ItemBattleProps",
+    "icon_key": "ItemBattle/2501",
+    "param1": 2,
+    "param2": 4
+  },
+  {
+    "id": 3102,
+    "code": "active_taser_gun",
+    "short_title": "电击枪",
+    "archetype": "ActiveProp",
+    "lua_script": "ItemBattleProps",
+    "icon_key": "ItemBattle/2502",
+    "param1": 2,
+    "param2": 3
+  },
+  {
+    "id": 3103,
+    "code": "active_sky_rocket",
+    "short_title": "冲天小火箭",
+    "archetype": "ActiveProp",
+    "lua_script": "ItemBattleProps",
+    "icon_key": "ItemBattle/2503",
+    "param1": 1,
+    "param2": 3
+  },
+  {
+    "id": 3104,
+    "code": "active_tnt",
+    "short_title": "TNT 炸药包",
+    "archetype": "ActiveProp",
+    "lua_script": "ItemBattleProps",
+    "icon_key": "ItemBattle/2504",
+    "param1": 3,
+    "param2": 0
+  },
+  {
+    "id": 3105,
+    "code": "active_mousetrap",
+    "short_title": "捕鼠夹",
+    "archetype": "ActiveProp",
+    "lua_script": "ItemBattleProps",
+    "icon_key": "ItemBattle/2505",
+    "param1": 2,
+    "param2": 2.5
+  },
+  {
+    "id": 3106,
+    "code": "active_smoke_bomb",
+    "short_title": "烟雾弹",
+    "archetype": "ActiveProp",
+    "lua_script": "ItemBattleProps",
+    "icon_key": "ItemBattle/2506",
+    "param1": 1,
+    "param2": 3
+  },
+  {
+    "id": 3107,
+    "code": "active_fishing_net",
+    "short_title": "大渔网",
+    "archetype": "ActiveProp",
+    "lua_script": "ItemBattleProps",
+    "icon_key": "ItemBattle/2507",
+    "param1": 1,
+    "param2": 3.5
+  },
+  {
+    "id": 3108,
+    "code": "active_bumper_car",
+    "short_title": "碰碰小汽车",
+    "archetype": "ActiveProp",
+    "lua_script": "ItemBattleProps",
+    "icon_key": "ItemBattle/2508",
+    "param1": 1,
+    "param2": 4
+  },
+  {
+    "id": 3109,
+    "code": "active_water_gun",
+    "short_title": "高压水枪",
+    "archetype": "ActiveProp",
+    "lua_script": "ItemBattleProps",
+    "icon_key": "ItemBattle/2509",
+    "param1": 3,
+    "param2": 1.5
+  },
+  {
+    "id": 3110,
+    "code": "active_giant_snowball",
+    "short_title": "可控大雪球",
+    "archetype": "ActiveProp",
+    "lua_script": "ItemBattleProps",
+    "icon_key": "ItemBattle/2510",
+    "param1": 1,
+    "param2": 4
+  }
+]

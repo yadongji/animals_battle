@@ -1,0 +1,214 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 213fcce361c51e94981f15cc2193a87e, type: 3}
+  m_Name: CommercialSeagullParts
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaAnimals.Presentation.LayeredPaperPartSet
+  ArtId: lamb_rooster_1005_v1
+  Quadruped: 0
+  UseArticulatedCat: 0
+  CatFrontUpper:
+    Texture: {fileID: 0}
+    Sprite: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Size: {x: 1, y: 1}
+    GripUV: {x: 0.5, y: 0}
+    ShoulderUV: {x: 0.5, y: 0.8}
+    ContactHull: []
+  CatFrontLower:
+    Texture: {fileID: 0}
+    Sprite: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Size: {x: 1, y: 1}
+    GripUV: {x: 0.5, y: 0}
+    ShoulderUV: {x: 0.5, y: 0.8}
+    ContactHull: []
+  CatHindThigh:
+    Texture: {fileID: 0}
+    Sprite: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Size: {x: 1, y: 1}
+    GripUV: {x: 0.5, y: 0}
+    ShoulderUV: {x: 0.5, y: 0.8}
+    ContactHull: []
+  CatHindShin:
+    Texture: {fileID: 0}
+    Sprite: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Size: {x: 1, y: 1}
+    GripUV: {x: 0.5, y: 0}
+    ShoulderUV: {x: 0.5, y: 0.8}
+    ContactHull: []
+  TorsoArtOffset: {x: 0.55, y: 0, z: 0}
+  CatFrontShoulder: {x: 0.4, y: 0.73, z: -0.006}
+  CatFarFrontShoulder: {x: 0.24, y: 0.73, z: 0.009}
+  CatHindHip: {x: -0.65, y: 0.58, z: -0.005}
+  CatFarHindHip: {x: -0.49, y: 0.58, z: 0.01}
+  CatFootRestX: {x: 0.48, y: 0.27, z: -0.61, w: -0.4}
+  UprightTorsoAngle: 68
+  FarLegTint: 0.86
+  UprightLegLPosition: {x: -0.23, y: 0, z: 0.006}
+  UprightLegRPosition: {x: 0.23, y: 0, z: 0.007}
+  UprightTailPosition: {x: -0.32, y: 0.34, z: 0.014}
+  UprightTailScale: {x: 0.72, y: 0.78}
+  RestBallTexture: {fileID: 0}
+  RestBallSize: {x: 1.35, y: 1.24}
+  RestHeadAttachUV: {x: 0.36, y: 0.7}
+  RestBallBottomUV: 0
+  UprightHeadPosition: {x: 0, y: 0.95, z: -0.014}
+  UprightBellyPosition: {x: 0, y: 0.18, z: -0.008}
+  UprightShoulderL: {x: -0.38, y: 1.02, z: 0.004}
+  UprightShoulderR: {x: 0.38, y: 1.02, z: 0.005}
+  ReferenceSize: {x: 1.65, y: 1.7}
+  Head:
+    Texture: {fileID: 2800000, guid: a247b522ae346e64db4eabaad946c7a2, type: 3}
+    Sprite: {fileID: 21300000, guid: a247b522ae346e64db4eabaad946c7a2, type: 3}
+    Position: {x: 0.000000014901161, y: 0.65369046, z: -0.013999999}
+    Size: {x: 1.1799998, y: 1.1799998}
+    GripUV: {x: 0.5, y: 0}
+    ShoulderUV: {x: 0.5, y: 0.8}
+    ContactHull: []
+  Belly:
+    Texture: {fileID: 2800000, guid: 29b3190d767aab44490e0f1546c1220d, type: 3}
+    Sprite: {fileID: 21300000, guid: 29b3190d767aab44490e0f1546c1220d, type: 3}
+    Position: {x: 0.00000020302832, y: 0.18000004, z: -0.007999904}
+    Size: {x: 0.8084527, y: 0.79999995}
+    GripUV: {x: 0.5, y: 0}
+    ShoulderUV: {x: 0.5, y: 0.8}
+    ContactHull: []
+  ArmL:
+    Texture: {fileID: 2800000, guid: b15dfe945d318ff4fb2187766204cbef, type: 3}
+    Sprite: {fileID: 21300000, guid: b15dfe945d318ff4fb2187766204cbef, type: 3}
+    Position: {x: -0.5314101, y: 0.39493304, z: 0.0040000454}
+    Size: {x: 0.43513986, y: 0.48}
+    GripUV: {x: 0.24, y: 0.16}
+    ShoulderUV: {x: 0.76, y: 0.82}
+    ContactHull: []
+  ArmR:
+    Texture: {fileID: 2800000, guid: 73e023a8f674a2c40937c9bf903b577c, type: 3}
+    Sprite: {fileID: 21300000, guid: 73e023a8f674a2c40937c9bf903b577c, type: 3}
+    Position: {x: 0.5314101, y: 0.39493302, z: 0.0049999356}
+    Size: {x: 0.4351398, y: 0.48000008}
+    GripUV: {x: 0.76, y: 0.16}
+    ShoulderUV: {x: 0.24, y: 0.82}
+    ContactHull: []
+  LegL:
+    Texture: {fileID: 2800000, guid: 9e745cbc711e1264dbca7bf5d1963150, type: 3}
+    Sprite: {fileID: 21300000, guid: 9e745cbc711e1264dbca7bf5d1963150, type: 3}
+    Position: {x: -0.18, y: -0.008190474, z: 0.006000012}
+    Size: {x: 0.32190457, y: 0.32}
+    GripUV: {x: 0.5, y: 0}
+    ShoulderUV: {x: 0.5, y: 0.8}
+    ContactHull:
+    - {x: 0.95118344, y: 0.38839287}
+    - {x: 0.8239645, y: 0.8467262}
+    - {x: 0.77366865, y: 0.9092262}
+    - {x: 0.72928995, y: 0.93303573}
+    - {x: 0.59023666, y: 0.9479167}
+    - {x: 0.5310651, y: 0.93303573}
+    - {x: 0.49260354, y: 0.9092262}
+    - {x: 0.054733727, y: 0.35863096}
+    - {x: 0.051775146, y: 0.3169643}
+    - {x: 0.054733727, y: 0.27827382}
+    - {x: 0.1612426, y: 0.14434524}
+    - {x: 0.18195266, y: 0.13244048}
+    - {x: 0.41863906, y: 0.052083332}
+    - {x: 0.51035506, y: 0.06696428}
+    - {x: 0.92159766, y: 0.3110119}
+    - {x: 0.9423077, y: 0.34375}
+  LegR:
+    Texture: {fileID: 2800000, guid: 79d1f1eb32ca7a34eaa8f66374c1a19e, type: 3}
+    Sprite: {fileID: 21300000, guid: 79d1f1eb32ca7a34eaa8f66374c1a19e, type: 3}
+    Position: {x: 0.17999983, y: -0.008190496, z: 0.006999907}
+    Size: {x: 0.321905, y: 0.32}
+    GripUV: {x: 0.5, y: 0}
+    ShoulderUV: {x: 0.5, y: 0.8}
+    ContactHull:
+    - {x: 0.95118344, y: 0.33482143}
+    - {x: 0.9423077, y: 0.36458334}
+    - {x: 0.49556214, y: 0.9151786}
+    - {x: 0.45118344, y: 0.9389881}
+    - {x: 0.31804734, y: 0.9479167}
+    - {x: 0.25295857, y: 0.9270833}
+    - {x: 0.21449704, y: 0.9032738}
+    - {x: 0.17899409, y: 0.85863096}
+    - {x: 0.051775146, y: 0.36160713}
+    - {x: 0.054733727, y: 0.3497024}
+    - {x: 0.084319524, y: 0.30505952}
+    - {x: 0.48964497, y: 0.06696428}
+    - {x: 0.5428994, y: 0.052083332}
+    - {x: 0.8239645, y: 0.13244048}
+    - {x: 0.83284026, y: 0.13839285}
+    - {x: 0.94822484, y: 0.28422618}
+  Tail:
+    Texture: {fileID: 2800000, guid: 87d8243787be47847a852ed8caca4d6e, type: 3}
+    Sprite: {fileID: 21300000, guid: 87d8243787be47847a852ed8caca4d6e, type: 3}
+    Position: {x: 0.3900001, y: 0.25, z: 0.014000032}
+    Size: {x: 0.46820503, y: 0.44}
+    GripUV: {x: 0.5, y: 0}
+    ShoulderUV: {x: 0.5, y: 0.8}
+    ContactHull: []
+  HairTuft:
+    Texture: {fileID: 0}
+    Sprite: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Size: {x: 1, y: 1}
+    GripUV: {x: 0.5, y: 0}
+    ShoulderUV: {x: 0.5, y: 0.8}
+    ContactHull: []
+  BellyArcUpper: {fileID: 0}
+  BellyArcLower: {fileID: 0}
+  UseFullHeadExpressions: 1
+  UseAuthoredLimbAnchors: 1
+  LightingCeiling: 1
+  FullHeads:
+    Normal: {fileID: 2800000, guid: a247b522ae346e64db4eabaad946c7a2, type: 3}
+    AttackOrSmug: {fileID: 2800000, guid: 980f2d4554150d94d95d0b1cce895736, type: 3}
+    Sleep: {fileID: 2800000, guid: 163f510bbe99ee34b9e9b2b613b10d35, type: 3}
+    HeadacheSquint: {fileID: 2800000, guid: e2918227766523a4d8ecf2db17b81e7c, type: 3}
+    DizzyHollow: {fileID: 2800000, guid: 7e830d050e6556c41ae4dbac9d0e197e, type: 3}
+    Burp: {fileID: 2800000, guid: 2f952274bd3113b47a65ef938f435f65, type: 3}
+    ScaredOrLifted: {fileID: 2800000, guid: 93b4e9de75496564e839c92899c6f29e, type: 3}
+    CrushedPeek: {fileID: 2800000, guid: 5b7f53a474c805a47b584b941a8f6a02, type: 3}
+    Hiss: {fileID: 2800000, guid: 2f952274bd3113b47a65ef938f435f65, type: 3}
+    Exhausted: {fileID: 2800000, guid: 7e830d050e6556c41ae4dbac9d0e197e, type: 3}
+    LaserHypnosis: {fileID: 2800000, guid: 93b4e9de75496564e839c92899c6f29e, type: 3}
+  HeadCrownY: 0.9013672
+  LeftPupilUV: {x: 0.352, y: 0.42}
+  RightPupilUV: {x: 0.652, y: 0.42}
+  PupilSize: {x: 0.044, y: 0.054}
+  PupilOrbitRadius: 0.024
+  HairSpringFrequency: 5.5
+  HairDamping: 0.3
+  HairWalkAngle: 14
+  HairAccelerationGain: 1.5
+  BellyVerticalLag: 0.014
+  BellyWalkSquash: 0.022
+  EnableBossAccessories: 0
+  BossSunglassesIntact: {fileID: 0}
+  BossSunglassesBroken: {fileID: 0}
+  BossCigarIntact: {fileID: 0}
+  BossCigarBroken: {fileID: 0}
+  BossBriefcaseIntact: {fileID: 0}
+  BossBriefcaseBroken: {fileID: 0}
+  BriefcaseSize: {x: 0.46, y: 0.4}
+  BriefcaseOffset: {x: 0, y: -0.36, z: -0.016}
+  SunglassesUV: {x: 0.5, y: 0.57}
+  CigarUV: {x: 0.57, y: 0.37}
+  SunglassesSize: {x: 0.46, y: 0.17}
+  CigarSize: {x: 0.24, y: 0.065}
+  Faces: {fileID: 0}
+  FacePosition: {x: 0.04, y: 0.72, z: -0.025}
+  FaceSize: {x: 1.05, y: 0.57}
+  BellySpringFrequency: 3.4
+  BellyDamping: 0.52
+  BellyWalkLag: 0.02
+  DigestionInflation: 0.28

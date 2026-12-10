@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c49aa02c5cf1664b9feed5e881b235f, type: 3}
+  m_Name: ChaosPropTuning
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaAnimals.Config.ChaosPropTuning
+  BalloonFuse: 6
+  MagneticRange: 2.6
+  BlastRadius: 3.6
+  BlastDamage: 4
+  BlastImpulse: 20
+  MagneticAcceleration: 1.7
+  FaceDuration: 2.6
+  DragDuration: 1
+  DragDistance: 1.35
+  DragBreakDistance: 5
+  FaceMoveMultiplier: 0.85
+  DragSpring: 11
+  DragMaxSpeed: 13
+  ReleaseImpulse: 15
+  BackSideDot: 0.35
+  LaserMaxDuration: 3

@@ -1,0 +1,20 @@
+Mode: built-in image_gen; precise edit of Panda_Cel_Final_CharacterSheet_v3.png.
+
+Perform ONLY TWO SURGICALLY PRECISE LOCAL EDITS on the supplied final panda model sheet. Treat everything outside the belly-mark regions and the detached head's tuft region as LOCKED. Keep 98% of the image unchanged. DO NOT REDRAW OR REINTERPRET THE PANDA. In particular preserve EXACTLY its facial drawing, small eyes, black eye patches, gaze, tiny white eye glints, mouth, pink tongue, nose, cheek shapes, ears, full-character head tuft, black drooping bear paws, arms, short black legs and feet, huge pear-body outline, tail, every other part silhouette, all positions and sizes, pure 2D cel flat-colour style, thick black ink, white sticker borders, beige background, canvas framing and existing left character / right cutout layout.
+
+EDIT 1: REPLACE THE TWO SMALL CLOSE-TOGETHER BELLY ARCS WITH TWO BROAD, WIDELY SEPARATED ARCS — on BOTH the left full-body panda belly AND the right detached torso.
+Completely erase the OLD two tiny marks first; do not retain or duplicate them.
+The new arcs must EACH span about 55–60% of the BELLY WIDTH, centered horizontally. Thin elegant simple black curved strokes, NOT thick black wedges or filled crescents. They should read as large soft tummy contours, absolutely NOT a little mouth.
+Move the UPPER arc clearly UP to the MID-UPPER BELLY: a gently upward-arching bridge / TOP HALF OF AN OVAL (∩ / ⌒), its centre HIGHER than both ends.
+Move the LOWER arc DOWN near the BOTTOM BELLY: a gently downward-bowing cup / BOTTOM HALF OF AN OVAL (∪ / ︶), its centre LOWER than both ends.
+Leave a LARGE OPEN VERTICAL SPACE of roughly 40–45% of the belly height between the centres of the two curves. The upper and lower arcs embrace a very BIG round expanse of blank cream tummy; both sides remain open. Do not draw additional folds, a navel dot, a complete oval or any horizontal middle line.
+Placement guide for the assembled panda: visible cream tummy extends from under chin to hips; upper curve around 35–40% down that visible tummy, lower curve around 85% down. Width about 58% of the widest tummy.
+For the detached torso use the analogous proportional placement: upper curve mid-upper torso, lower curve near bottom, equally broad with a large gap. NO body-shape or colour change.
+
+EDIT 2: SPLIT OFF THE HAIR TUFT FROM THE RIGHT DETACHED HEAD INTO ONE NEW SMALL PART.
+The LEFT FULL CHARACTER MUST KEEP ITS ORIGINAL ATTACHED TUFT UNCHANGED.
+On the RIGHT blank-expression head ONLY, remove the top tuft and finish a smooth intact rounded cream head contour between the black ears, matching the existing line thickness and white sticker outline. Do not alter its face's black fur patches, cheeks, ears, size or position.
+Next to that head, in the existing empty beige gap immediately BELOW the detached head and ABOVE the detached left-arm piece, add ONE small INDEPENDENT HEAD-TUFT CUTOUT: the SAME tiny cream two/three-point cartoon quiff that was removed, with its own pure-black ink contour, clean opaque white sticker border and complete simple attachment base. Keep generous empty beige around it, no touching or overlapping any part, and don't move the other pieces. The tuft must not include a chunk of head, ears, another face, or a label.
+The right-hand cutout set now contains EXACTLY EIGHT separate components: the original seven (rounded blank head with NO attached tuft, torso, two arms, two legs, tail) PLUS ONE independent tiny head tuft. This is intentional: do not force the count back to seven. Do not add anything else.
+
+NO style or expression edits. No bigger eyes, no eyebrow, no sly grin, no human hands, no pink paw pads, no red belt, no new accessory. Pure 2D hand-inked vintage cel fills, no 3D, no soft airbrush, no fur texture, no shading reinterpretation. No letters, labels, numbers, arrows or watermark. Keep the beige background and all original white sticker edging intact.

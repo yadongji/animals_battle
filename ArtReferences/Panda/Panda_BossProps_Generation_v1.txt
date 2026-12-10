@@ -1,0 +1,8 @@
+Built-in image_gen mode. Reference: ArtReferences/Panda/Panda_Cel_Final_CharacterSheet_v4.png.
+Selected output: C:\Users\Administrator\.codex\generated_images\01a24044-dadc-7291-b9cc-e33e37d05be0\exec-cc15286b-2d08-4289-88f5-8e68400e2a6f.png
+Production corrections after generation: native offline exterior-flood background normalization to RGB(251,231,208), two-tone brown cel palette, individual alpha cutouts. Original generated output remains at the path above.
+
+Refinement prompt:
+Edit the provided six-accessory atlas, preserving the exact six objects, two rows by three columns, intact/broken identities, black ink outlines and opaque white sticker rims. Replace the background with uniform #FBE7D0; flatten brown shading to at most one hard-edge darker tone; leave clear beige gutters; mirror the intact cigar so the bite end is left and ember is right. No characters, labels or extra objects.
+
+Workspace-preserved unprocessed generated output: ArtReferences/Panda/Generation/Panda_BossProps_v1_raw.png

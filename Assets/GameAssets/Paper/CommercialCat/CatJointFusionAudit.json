@@ -1,0 +1,45 @@
+{
+    "passed": true,
+    "parts": [
+        {
+            "part": "NearFrontUpper",
+            "removedWhiteRim": 18869,
+            "repairedClosureInk": 9377,
+            "trimmedKnee": 0,
+            "remainingUpperWhite": 0,
+            "remainingJointWhite": 0,
+            "remainingClosureInk": 0,
+            "preservedPawWhite": 0
+        },
+        {
+            "part": "NearFrontLower",
+            "removedWhiteRim": 5761,
+            "repairedClosureInk": 2571,
+            "trimmedKnee": 0,
+            "remainingUpperWhite": 0,
+            "remainingJointWhite": 0,
+            "remainingClosureInk": 0,
+            "preservedPawWhite": 17370
+        },
+        {
+            "part": "NearHindThigh",
+            "removedWhiteRim": 19825,
+            "repairedClosureInk": 8713,
+            "trimmedKnee": 0,
+            "remainingUpperWhite": 0,
+            "remainingJointWhite": 0,
+            "remainingClosureInk": 0,
+            "preservedPawWhite": 0
+        },
+        {
+            "part": "NearHindShin",
+            "removedWhiteRim": 0,
+            "repairedClosureInk": 20,
+            "trimmedKnee": 45180,
+            "remainingUpperWhite": 0,
+            "remainingJointWhite": 0,
+            "remainingClosureInk": 0,
+            "preservedPawWhite": 15320
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+M2 喜剧双道具（主机权威，同一套单机/联机物理）
+
+2402 磁力自爆气球：E 拿起开始 6 秒引信，换手/放下不会重置。拿着靠近敌人 2.6m 内会电弧红闪蜂鸣并轻微相吸，身体接触或引信结束立即双向爆破。4 点基础伤害、20 冲量、3.6m 范围，统一经过 DamagePipeline；相同冲量按刚体质量产生不同速度，墙体弹性和连弹完全沿用原有物理。
+
+2403 马桶搋子：右键蓄力投中吸脸 2.2 秒，移速 85%，红皮碗与向外木柄跟着脸走；从侧/背面左键拍中会吸住拖行 1 秒，然后向持有者朝向的反方向弹飞。被其他攻击打中、E 抓起、任一方淘汰或距离过远会解除拖行。正面仍为普通近战。吸脸记录在扣血淘汰之前保存，残躯领奖台会保留吸盘。
+
+两个地图的稀疏道具池都已加入，不改变原有武器/食物配额。道具互撞、撞墙不会抵消销毁。权威端才计时/拉拽/结算，客机只消费气球与吸附快照，以及现有可靠 AnimalAbilityCue 40..43（爆炸/吸盘/拔开/蜂鸣）。
+
+Inspector：Assets/Resources/ChaosPropTuning.asset
+- BalloonFuse / MagneticRange / MagneticAcceleration：引信、磁吸距离和加速度。
+- BlastRadius / BlastDamage / BlastImpulse：爆破范围、伤害和击飞。
+- FaceDuration / FaceMoveMultiplier：吸脸时长和减速。
+- DragDuration / DragDistance / DragSpring / DragMaxSpeed / DragBreakDistance / ReleaseImpulse：拖行约束。
+
+实验室：磁力自爆气球、气球双向爆破、搋子啵吸脸、搋子吸背拖行四个按钮。所有几何和爆炸云池预创建；高频红闪复用 MaterialPropertyBlock，不改变全局时间。
+
+自动化：ChaosPropsSmokeCheck，新增到 Run-Overnight-Validation；真实 KCP 对局检查同时断言气球状态/爆炸事件、吸脸/拖行，以及领奖台挂件重建。

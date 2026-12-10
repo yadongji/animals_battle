@@ -1,0 +1,32 @@
+{
+  "files": [
+    {
+      "file": "Cat_Cel_CharacterSheet_v1.png",
+      "sha256": "17EF1C22B111F2F18383A6840AAE25284E64CCA34712BEA135BED8F0124CD185",
+      "bytes": 1541605
+    },
+    {
+      "file": "Cat_Cel_HeadExpressions_8_v1.png",
+      "sha256": "C6BC1DEA8216192128A0C887EDDA72FD701FEE51FD4CAC539AC40CB5ABBCD1B6",
+      "bytes": 1772650
+    },
+    {
+      "file": "Generation_Prompts_v1.txt",
+      "sha256": "4807A3374A1748604C4F8414E118B6D384C9BF051385E79A1C9B68A67160DF80",
+      "bytes": 4055
+    },
+    {
+      "file": "Headache_Refinement_Prompt_v1.txt",
+      "sha256": "5FAF1EAE651D41C45291C3A03475AF284153EBA992149F3A3DC2255AF14B9856",
+      "bytes": 683
+    },
+    {
+      "file": "Hollow_Cheeks_Refinement_Prompt_v1.txt",
+      "sha256": "5CEAF4C66E748F31E59BD3B82830A6A3D07003C15C796954654E5899FD3BAA4E",
+      "bytes": 1212
+    }
+  ],
+  "animalConfigId": 1004,
+  "role": "Future fat-orange skin reference; not registered or imported in Unity",
+  "skinName": "大橘为重"
+}

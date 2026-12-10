@@ -1,0 +1,19 @@
+{
+    "passed": true,
+    "width": 1672,
+    "height": 941,
+    "lockedCells": 6,
+    "laserRedPixels": 10494,
+    "changedPixels": [
+        47212,
+        0,
+        39339,
+        0,
+        0,
+        0,
+        0,
+        0
+    ],
+    "earsAndOuterSilhouettesUnchanged": true,
+    "mode": "image_gen edits, original pixels retained outside two interior face masks"
+}

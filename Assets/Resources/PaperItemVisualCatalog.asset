@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 787e7e3765eb9e940b16f8ac578eda2b, type: 3}
+  m_Name: PaperItemVisualCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaAnimals.Presentation.PaperItemVisualCatalog
+  PaperMaterial: {fileID: 2100000, guid: 1d73141d7dfe9a94fa900917d16da70e, type: 2}
+  TrailMaterial: {fileID: 2100000, guid: 5a0c3b078b604d7479166371e49684b5, type: 2}
+  QuadMesh: {fileID: 4300000, guid: d9b70425b6190b64a8260add11f7512f, type: 2}
+  Items:
+  - ItemConfigId: 2001
+    Texture: {fileID: 2800000, guid: ca142e21c0c58e44c9d1e03e01d41f6d, type: 3}
+    Size: {x: 1, y: 1}
+  - ItemConfigId: 2002
+    Texture: {fileID: 2800000, guid: adf55de7f44660c40b8cb405c250929b, type: 3}
+    Size: {x: 1, y: 1}
+  - ItemConfigId: 2003
+    Texture: {fileID: 2800000, guid: 03a9ff6cc24399842ac0589c9a5eedf5, type: 3}
+    Size: {x: 1, y: 1}
+  - ItemConfigId: 2004
+    Texture: {fileID: 2800000, guid: 3384a73b0741b014195305e74815d918, type: 3}
+    Size: {x: 1, y: 1}
+  - ItemConfigId: 2101
+    Texture: {fileID: 2800000, guid: 1802026e3d4bf4147a11fc0c26bc1a4f, type: 3}
+    Size: {x: 0.85, y: 0.5}
+  - ItemConfigId: 2102
+    Texture: {fileID: 2800000, guid: fdc7dd33fc6175647a64d909259ff718, type: 3}
+    Size: {x: 0.85, y: 0.85}
+  - ItemConfigId: 2103
+    Texture: {fileID: 2800000, guid: c30948802708bef4fa59fb5bf5d57b5c, type: 3}
+    Size: {x: 1, y: 1}
+  - ItemConfigId: 2201
+    Texture: {fileID: 2800000, guid: 8c96967b7f86c684fb91ff419befd767, type: 3}
+    Size: {x: 0.9, y: 0.9}
+  - ItemConfigId: 2202
+    Texture: {fileID: 2800000, guid: 2db3558ccdf5345449ab0b55bdb2d3d8, type: 3}
+    Size: {x: 0.9, y: 0.9}
+  - ItemConfigId: 2203
+    Texture: {fileID: 2800000, guid: ea561502a34c8524f99b28035df6c50d, type: 3}
+    Size: {x: 0.9, y: 0.9}
+  - ItemConfigId: 2204
+    Texture: {fileID: 2800000, guid: e18cf88c7d0b5f442bc808c73d2915c5, type: 3}
+    Size: {x: 0.9, y: 0.9}
+  - ItemConfigId: 2104
+    Texture: {fileID: 2800000, guid: 9e6a9c02ecbf9aa45b668ad77622e7f8, type: 3}
+    Size: {x: 0.9, y: 0.9}
+  - ItemConfigId: 2301
+    Texture: {fileID: 2800000, guid: 9c93e9dc771c37347a4ce156a426dfe5, type: 3}
+    Size: {x: 1.8, y: 0.65}
+  - ItemConfigId: 2302
+    Texture: {fileID: 2800000, guid: ae05c5c74317c8247a12e583231202f8, type: 3}
+    Size: {x: 0.8, y: 1}
+  - ItemConfigId: 2303
+    Texture: {fileID: 2800000, guid: 2585af94adb38444ba5fdd70c21cb3f7, type: 3}
+    Size: {x: 1.3, y: 0.9}
+  - ItemConfigId: 2501
+    Texture: {fileID: 2800000, guid: c3e23b24179d60d4d9b80b11cbbf6dc6, type: 3}
+    Size: {x: 0.85, y: 0.85}
+  - ItemConfigId: 2502
+    Texture: {fileID: 2800000, guid: 1194c0b1f93f38c4fb22ab57a2c6b1b8, type: 3}
+    Size: {x: 0.85, y: 0.85}
+  - ItemConfigId: 2503
+    Texture: {fileID: 2800000, guid: 189e5602bd222594c8dcc1d409a7d2e8, type: 3}
+    Size: {x: 0.85, y: 0.85}
+  - ItemConfigId: 2504
+    Texture: {fileID: 2800000, guid: 40e5c7caacb8db240b9390a9baf791c9, type: 3}
+    Size: {x: 0.85, y: 0.85}
+  - ItemConfigId: 2505
+    Texture: {fileID: 2800000, guid: 2d9fd2ac51497f34ea8ea533d10f1b64, type: 3}
+    Size: {x: 0.85, y: 0.85}
+  - ItemConfigId: 2506
+    Texture: {fileID: 2800000, guid: afafaed23eac68140935770d51ab020e, type: 3}
+    Size: {x: 0.85, y: 0.85}
+  - ItemConfigId: 2507
+    Texture: {fileID: 2800000, guid: 1d82467864a879d48b64ac4bc2b30abc, type: 3}
+    Size: {x: 0.85, y: 0.85}
+  - ItemConfigId: 2508
+    Texture: {fileID: 2800000, guid: 9729cbc3cd7a5f9498e451f354493f16, type: 3}
+    Size: {x: 0.85, y: 0.85}
+  - ItemConfigId: 2509
+    Texture: {fileID: 2800000, guid: c2e771693b4dfd74bbbd12412fbac8c9, type: 3}
+    Size: {x: 0.85, y: 0.85}
+  - ItemConfigId: 2510
+    Texture: {fileID: 2800000, guid: 34d826b592cbc1b4bbee1e46765c330b, type: 3}
+    Size: {x: 0.85, y: 0.85}
+  - ItemConfigId: 2205
+    Texture: {fileID: 2800000, guid: a8f4c2205b9e41d7a3c8e51209f7d64b, type: 3}
+    Size: {x: 0.65, y: 0.72}

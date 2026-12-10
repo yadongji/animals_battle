@@ -1,0 +1,59 @@
+Mode: built-in image_gen.
+Character/style reference: Panda_Cel_Final_CharacterSheet_v4.png.
+
+INITIAL EIGHT-HEAD SHEET
+Create a NEW WIDE 16:9 PANDA COMEDY HEAD EXPRESSION SHEET using the supplied image as the STRICT CHARACTER IDENTITY AND ART STYLE REFERENCE. Reference role: use its panda's small soulful eyes, broad slanted black fur patches, tiny rounded black nose, cheek silhouette, warm cream fill, thick pure-black hand-inked lines and clean opaque white die-cut sticker border. Use the rounded BALD detached head on the reference's right as the base skull. Do NOT reproduce the reference body or body-part layout.
+
+LAYOUT: Exactly EIGHT HEAD-ONLY stickers in a perfectly orderly TWO ROWS x FOUR COLUMNS, evenly spaced on a completely clean UNIFORM PALE BEIGE solid background. All heads fully inside canvas, generous gaps including room for tears and bubbles, comfortable outer margins. No panel borders. No writing, captions, numbers, labels, symbols outside the facial drawings, logos, watermark or colour swatches.
+
+CRITICAL ENGINEERING LOCK:
+All eight heads use the SAME BASE HEAD SCALE, SAME FIXED NEAR-FRONTAL ORIENTATION matching the reference, SAME POSITION OF EARS, SAME CRANIUM SIZE and same chin/ear alignment in their cells, as if eight copies of ONE aligned sprite base. NO tilting, turning, mirroring, head-size changes or perspective changes between cells. Even open-mouth expressions stay within that same head base. Absolutely NO HAIR TUFT on ANY head: the crown between the two black ears is a smooth continuous rounded arc, with no strand or bump. Only the sick expression's cheek edges deform INWARD as specified; keep its cranium and ear anchors the same size/alignment, never shrink the entire head. The last expression is NOT a flattened head — use the same round head, leave compression for the game program.
+
+STYLE LOCK: Classic 1950s Hanna-Barbera TOM AND JERRY theatrical cartoon HAND-INKED FLAT 2D CEL ANIMATION. Bold elastic PURE BLACK ink contours, solid flat warm cream / black colour blocks, at most one sharply bounded simple cel shadow. Smooth graphic edges and the same white sticker edge around each head. NO 3D rendering, Pixar look, soft airbrush, gradients, realistic fur, individual hairs, painterly brushwork, gouache, paper texture, glossy material or volumetric lighting. Flat blush and tiny flat eye glints are allowed as drawn cel shapes.
+
+EXACT EXPRESSION ORDER, LEFT TO RIGHT across the TOP ROW, then LEFT TO RIGHT across the BOTTOM ROW. The following identifiers are instructions only, NEVER print them:
+
+TOP LEFT — DAILY INNOCENT:
+Match the reference full panda's existing face closely: clear SMALL lively rounded cartoon eyes nestled inside LARGE exposed black eye patches, tiny white eye glints, endearingly vacant gaze with a slight comic spark, tiny slightly open friendly kitten-like smile with a little pink tongue. Fat rounded cream cheeks. No eyebrow or angry expression.
+
+TOP SECOND — SMUG CHAIR SWING:
+Same base head, but comical black eyebrows raised UNEVENLY, one high and one low; small eyes looking sideways with self-satisfaction, a crooked cheeky upturned grin. Express a mischievous delighted prankster, not a monster. No chair, weapon or hands drawn.
+
+TOP THIRD — PEACEFUL SLEEP:
+Same base head. Eyes happily closed into two relaxed gentle curved ink arcs, subtle flat rosy cheek patches, utterly serene small smiling mouth. One tiny adorable translucent pale-aqua DROOL BUBBLE attached to one mouth corner with a simple white glint. No sleep text, no letters or floating symbols.
+
+TOP RIGHT — SQUINTING TEARS / HEADACHE:
+Same head size. Eyes tightly squeezed into bold ink chevrons pointing INWARD, viewer-left eye shaped like > and viewer-right eye like <; these are hand-drawn squinting eyes, not typeset text. Exactly one bright BLUE cartoon teardrop shooting from each outer eye corner. Broad trembling WAVY-LINE MOUTH with several smooth undulations across the lower face, no open smile or teeth. Rosy aggrieved cheeks. Do not draw hands, chair, bump or accessories; face only.
+
+BOTTOM LEFT — DURIAN SICKNESS / DEEPLY SUNKEN CHEEKS:
+Same skull, ears and orientation as the others, but all normally cream face areas become pale sickly GREEN. Both big cheek edges pull DEEPLY INWARD into obvious hollow CONCAVE contours: angular hollow cheek hollows below the eye patches, gaunt pinched lower face, visibly exhausted and dehydrated. This cheek silhouette deformation MUST be unmistakable, not merely cheek crease lines and NOT normal plump round cheeks painted green. Keep upper skull and ear anchor sizes fixed. DIZZY MOSQUITO-COIL SPIRAL EYES inside small pale eye areas within the broad black patches. Tiny pursed green muzzle/lips as if holding back vomit, a weak queasy expression. No actual vomit spray or extra effects.
+
+BOTTOM SECOND — SATISFIED BIG BURP:
+Same round head, no tilt. Eyes squeezed into very satisfied upward happy arcs like two hand-drawn carets, gentle rosy cheeks, mouth a large clear ROUND OPEN O with simple black interior and small flat pink tongue low inside. Ready to release a huge satisfied burp, but no letters, bubbles or sound text.
+
+BOTTOM THIRD — TERRIFIED:
+Same skull and orientation. Within the same broad black eye patches, suddenly enlarged WHITE eye areas and TINY PINPOINT BLACK PUPILS, two sharp bright-blue sweat droplets at one temple, mouth wide open screaming with flat pink tongue. Surprise and panic; keep full head silhouette and scale aligned with the other heads, do not stretch the jaw beyond the base.
+
+BOTTOM RIGHT — EMPTY WHITE EYE SOCKETS FOR PROGRAMMABLE PUPILS:
+Same round head and the same broad black fur eye patches. Inside them draw exactly TWO CLEAN SOLID PURE-WHITE ROUND EYE AREAS with ABSOLUTELY NO BLACK PUPILS, NO IRIS, NO DOTS, NO SPIRAL, NO glints or details inside the white areas. They must be two entirely EMPTY WHITE round shapes ready for game-engine pupil overlays. The black fur patches must remain outside these white eye areas, not become outlines inside them. Small flattened, aggrieved little wavy-line mouth. Do not flatten or shrink the actual head.
+
+Exactly eight distinct expressions. Every crown BALD and smooth. Same panda, same base scale, same facing direction and consistent sticker border thickness throughout. The sick head alone has hollow inward cheek contours; the final head alone has deliberately empty white eyes.
+
+FACIAL STROKE AND SPACING REFINEMENT
+Refine this EXACT EIGHT-HEAD PANDA EXPRESSION SHEET for animation use. Preserve the character designs, cream/black palette, vintage Tom and Jerry flat 2D thick BLACK cel ink, white sticker borders, beige background, EXACT two-row/four-column ORDER, all smooth BALD crowns, all eight expressions and the bottom-left deeply sunken GREEN cheeks. Preserve the first neutral face, second smug face, fifth sick spiral eyes, seventh terrified face and especially the EIGHTH EMPTY WHITE EYES WITH NO PUPILS. Do not redraw those facial details.
+
+Make only these finishing corrections:
+
+A. ENGINEERING ALIGNMENT / SPACING:
+All eight base heads must use identical overall scale, same cranium size and orientation, identical ear anchor spacing and matching row baselines. Use the top-left neutral skull as template. Keep the sick head's inward cheek deformation, but do not shrink or enlarge its skull/ears. Keep the 2x4 grid and uniformly reduce each entire head sticker group by about 10% around its OWN cell centre, producing generous clean beige gaps and comfortable outer margins. Do not overlap or crop. No head rotations or tufts.
+
+B. TOP-RIGHT TEARFUL EXPRESSION:
+The squeezed eyes MUST be BLACK hand-inked chevrons, not the source's white chevrons. Draw a small cream-white eye field inside each black fur patch if needed for contrast, then one thick BLACK inward-pointing squinting mark inside each field: viewer-left eye >, viewer-right eye <. These are cartoon eyelid strokes, not printed lettering. Retain the bright-blue teardrop at each outer corner, rosy aggrieved cheeks and broad trembling wavy-line mouth. No dots or pupils inside the squeezed eyelids.
+
+C. TOP-THIRD SLEEPING EXPRESSION:
+Use BLACK relaxed closed-eye curves with centres slightly lower than their ends (gentle U-shaped sleeping arcs), contrasting against tiny cream eye fields within the black fur patches. Preserve the peaceful smiling mouth, blush and single small translucent drool bubble. No sleep text or symbols.
+
+D. BOTTOM-SECOND SATISFIED BURP:
+Use two clearly angled BLACK happy caret-shaped closed-eye strokes, shaped like small up-pointing roof peaks, on tiny cream eye fields for contrast, rather than white rounded arches. Keep satisfied rosy cheeks. Make the open black mouth a clearly ROUND big O instead of a narrow vertical oval, staying inside the unchanged head silhouette, with the small pink tongue at its lower inside edge. No external sound effects.
+
+ABSOLUTE LOCKS: bottom-left GREEN head must retain its visibly concave hollow cheek silhouette and spiral eyes; bottom-right head must retain TWO ENTIRELY BLANK PURE-WHITE ROUND EYE AREAS with NO pupils, no iris, no dots, no black markings inside them. Only the last head has these intentionally empty eyes. All eight crowns smooth and completely tuft-free. Same base scale and facing direction. No new expressions, no ninth head, no grid lines, labels, numbers, watermark or typography. Flat 2D solid cel colours only, no 3D, airbrush gradients, realistic hairs or painterly texture.

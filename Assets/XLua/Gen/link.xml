@@ -1,0 +1,42 @@
+﻿
+
+<linker>
+
+	<assembly fullname="Assembly-CSharp">
+	    <type fullname="ArenaAnimals.Combat.DamageContext" preserve="all"/>
+		<type fullname="ArenaAnimals.Combat.AnimalEntity" preserve="all"/>
+		<type fullname="ArenaAnimals.UI.ArenaHudView" preserve="all"/>
+		<type fullname="ArenaAnimals.Core.HudSnapshot" preserve="all"/>
+		<type fullname="ArenaAnimals.Core.SpectatorSnapshot" preserve="all"/>
+		<type fullname="ArenaAnimals.Combat.AnimalBeetlePassiveComp" preserve="all"/>
+		<type fullname="ArenaAnimals.Combat.AnimalCatPassiveComp" preserve="all"/>
+		<type fullname="ArenaAnimals.Combat.AnimalSeagullPassiveComp" preserve="all"/>
+		<type fullname="ArenaAnimals.Combat.AnimalEffects" preserve="all"/>
+		<type fullname="ArenaAnimals.Config.P0BGameplayTuning" preserve="all"/>
+		<type fullname="ArenaAnimals.Combat.EAnimalStatus" preserve="all"/>
+		<type fullname="ArenaAnimals.Combat.EMatchPhase" preserve="all"/>
+		<type fullname="ArenaAnimals.Combat.EDamageTag" preserve="all"/>
+		<type fullname="ArenaAnimals.LuaBridge.ArenaWorldApi" preserve="all"/>
+		<type fullname="ArenaAnimals.Combat.AnimalRoguelikeComp" preserve="all"/>
+		<type fullname="ArenaAnimals.Combat.AnimalStaminaComp" preserve="all"/>
+		<type fullname="ArenaAnimals.Combat.FoldingChairWeapon" preserve="all"/>
+		<type fullname="ArenaAnimals.LuaBridge.LuaCombatBridge" preserve="all"/>
+		<type fullname="ArenaAnimals.Combat.EHitFeedbackKind" preserve="all"/>
+		<type fullname="ArenaAnimals.UI.CardDraftView" preserve="all"/>
+		<type fullname="ArenaAnimals.Core.DraftSnapshot" preserve="all"/>
+		<type fullname="ArenaAnimals.UI.AirdropToastView" preserve="all"/>
+		<type fullname="ArenaAnimals.Core.AirdropSnapshot" preserve="all"/>
+		
+	</assembly>
+
+	<assembly fullname="mscorlib">
+	    <type fullname="System.Collections.Generic.List`1[System.Int32]" preserve="all"/>
+		
+	</assembly>
+
+	<assembly fullname="UnityEngine.CoreModule">
+	    <type fullname="UnityEngine.Vector3" preserve="all"/>
+		
+	</assembly>
+
+</linker>

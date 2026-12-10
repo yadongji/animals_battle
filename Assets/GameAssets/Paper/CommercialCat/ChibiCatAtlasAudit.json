@@ -1,0 +1,14 @@
+{
+    "passed": true,
+    "parts": 7,
+    "heads": 8,
+    "redCollarPixels": 13802,
+    "goldBellPixels": 4358,
+    "maxCrownError": 0.09089812636375427,
+    "chinUV": 0.12109375,
+    "collarUV": 0.8633440732955933,
+    "bellUV": {
+        "x": 0.49950146675109866,
+        "y": 0.7286919355392456
+    }
+}

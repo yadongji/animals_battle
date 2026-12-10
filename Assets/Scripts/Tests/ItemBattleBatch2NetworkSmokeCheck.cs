@@ -1,0 +1,70 @@
+using System;
+using System.IO;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using ArenaAnimals.Combat;
+using ArenaAnimals.Config;
+using ArenaAnimals.Core;
+using ArenaAnimals.GameMode;
+using ArenaAnimals.LuaBridge;
+using ArenaAnimals.Network;
+using ArenaAnimals.UI;
+namespace ArenaAnimals.Tests
+{
+    public sealed class ItemBattleBatch2NetworkSmokeCheck:MonoBehaviour
+    {
+        [Serializable]private sealed class Report{public bool passed;public string role,error;public string[] checks,warnings;}
+        private readonly List<string> _checks=new(),_warnings=new();private readonly int[] _cues=new int[128];private string _output,_shared;private bool _host;private DraftSnapshot _draft;private int _submitted;private WorldSnapshot _snapshot;
+        private ArenaWorld _world;private ItemBattleWorldController _system;private readonly DamageContext _hit=new();
+        private void Check(bool ok,string text){if(!ok)throw new Exception(text);_checks.Add(text);Debug.Log("[BATCH2 KCP PASS] "+text);}
+        private void Log(string text,string stack,LogType kind){if(kind==LogType.Warning||kind==LogType.Error||kind==LogType.Exception||kind==LogType.Assert)_warnings.Add(text);}
+        private void Signal(string name)=>File.WriteAllText(Path.Combine(_shared,name),"ready");private bool Seen(string name)=>File.Exists(Path.Combine(_shared,name));
+        private void Draft(DraftSnapshot s)=>_draft=s;private void Snapshot(WorldSnapshot s)=>_snapshot=s;private void Cue(AnimalAbilityCue c){if(c.Kind>=100&&c.Kind<_cues.Length)_cues[c.Kind]++;}
+        private IEnumerator Wait(Func<bool> condition,string text){float deadline=Time.unscaledTime+25;while(!condition()&&Time.unscaledTime<deadline){if(!_host&&_draft.Active&&_submitted!=_draft.DraftId&&_draft.OfferA>0){_submitted=_draft.DraftId;GameEntry.Instance.NetService.SubmitCardDraft(_draft.DraftId,new[]{_draft.OfferA});}yield return null;}Check(condition(),text);}
+        private EntitySnapshot Actor(int id){if(_snapshot.Entities!=null)foreach(var a in _snapshot.Entities)if(a.EntityId==id)return a;return default;}
+        private ActivePropSnapshot Effect(byte kind){var set=_host?_system.Snapshot():_snapshot.ActiveProps;for(int i=0;i<set.Count;i++)if(set.Get(i).Kind==kind)return set.Get(i);return default;}
+        private void Use()=>GameEntry.Instance.NetService.SendInputToHost(new PlayerInputCommand{EntityId=GameEntry.Instance.NetService.LocalEntityId,AimDirection=Vector3.forward,UseActivePropPressed=true});
+        private void Move(Vector2 axis)=>GameEntry.Instance.NetService.SendInputToHost(new PlayerInputCommand{EntityId=GameEntry.Instance.NetService.LocalEntityId,AimDirection=Vector3.forward,MoveAxis=axis});
+        private void Stage(int item,Vector3 guest,Vector3 host){foreach(var a in _world.Animals)ItemBattleBatch2SmokeCheck.Reset(a,new Vector3(-9+a.EntityId*3,0,-8));_world.ClearInputs();_system.TickWorld(50);_system.TickWorld(50);ItemBattleBatch1SmokeCheck.ClearItems();ItemBattleBatch2SmokeCheck.Reset(_world.Animals[1],guest);ItemBattleBatch2SmokeCheck.Reset(_world.Animals[0],host);_world.Animals[1].ActiveProp.Equip(item);}
+        private IEnumerator Start()
+        {
+            var args=Environment.GetCommandLineArgs();int h=Array.IndexOf(args,"-arenaItemBattleBatch2NetHost"),c=Array.IndexOf(args,"-arenaItemBattleBatch2NetClient");if(h<0&&c<0)yield break;_host=h>=0;_output=args[(_host?h:c)+1];_shared=Directory.GetParent(_output).FullName;Directory.CreateDirectory(_output);Application.logMessageReceived+=Log;EventBus.Instance.Subscribe<DraftSnapshot>(Draft);EventBus.Instance.Subscribe<AnimalAbilityCue>(Cue);yield return new WaitForSeconds(.5f);
+            var stack=new Stack<IEnumerator>();stack.Push(Run());while(stack.Count>0){bool more;object current;try{more=stack.Peek().MoveNext();current=more?stack.Peek().Current:null;}catch(Exception e){Finish(false,e.ToString());yield break;}if(!more){stack.Pop();continue;}if(current is IEnumerator child){stack.Push(child);continue;}yield return current;}Finish(true,"");
+        }
+        private void Finish(bool pass,string error){Application.logMessageReceived-=Log;EventBus.Instance.Unsubscribe<DraftSnapshot>(Draft);EventBus.Instance.Unsubscribe<AnimalAbilityCue>(Cue);File.WriteAllText(Path.Combine(_output,"item-battle-batch2-network-result.json"),JsonUtility.ToJson(new Report{passed=pass&&_warnings.Count==0,role=_host?"host":"client",error=error,checks=_checks.ToArray(),warnings=_warnings.ToArray()},true));Application.Quit(pass&&_warnings.Count==0?0:1);}
+        private IEnumerator Run()
+        {
+#if ENABLE_MIRROR
+            GetComponent<ArenaPlayerInput>().enabled=false;var entry=GameEntry.Instance;var net=(MirrorSteamNetService)entry.NetService;_world=ArenaWorld.Instance;FindFirstObjectByType<kcp2k.KcpTransport>().port=17807;net.OnClientReceiveSnapshot+=Snapshot;
+            Check(ItemBattleRules.Enabled,"KCP pair uses the production ten-prop ruleset");
+            if(_host)
+            {
+                MultiplayerLobbyView.Instance.Dispatch("host");net.PickLobbyAnimal(1001);Signal("host-ready.txt");yield return Wait(()=>net.ConnectedHumanCount==2&&net.Lobby.Slot2.AnimalConfigId==1004&&net.Lobby.Slot2.IsReady,"Cat client joins and readies in the real KCP lobby");Check(net.StartLobbyMatch(),"Host starts ten-prop match");XLuaManager.Instance.AutoConfirmDraft();yield return Wait(()=>_world.InCombat,"Both real humans finish draft");
+                CatCombatTuning.Current.EnableInstinctSlaps=false;foreach(var a in _world.Animals){var ai=a.GetComponent<ArenaAnimals.AI.ArenaAIController>();if(ai)ai.enabled=false;}_world.RoundRoot.GetComponent<ArenaItemSpawner>().enabled=false;_system=ItemBattleWorldController.FindHost();var host=_world.Animals[0];var guest=_world.Animals[1];
+                Stage(2506,Vector3.zero,Vector3.forward*8);Signal("smoke-ready");yield return Wait(()=>ItemBattleWorldController.SmokeActive&&guest.ActiveProp.UsesRemaining==0,"Guest Q crosses ClientInputMsg and starts five-second global smoke");yield return Wait(()=>Seen("smoke-client"),"Client renders cloud and hides trajectories using received state");
+                Stage(2507,Vector3.zero,Vector3.forward*2);Signal("net-ready");yield return Wait(()=>guest.ActiveProp.Batch2.NettedRemaining>0&&host.ActiveProp.Batch2.NettedRemaining>0,"Authoritative net catches both caster and host");Check(!host.CanAct&&!guest.CanAct,"Both net victims lose attack/movement control");yield return Wait(()=>Seen("net-client"),"Client receives same net center and bound actors");
+                Stage(2508,Vector3.zero,Vector3.forward*8);Signal("car-ready");yield return Wait(()=>guest.ActiveProp.Batch2.CarRemaining>0,"Guest enters a real host-authoritative car");yield return Wait(()=>Seen("car-steered"),"Client input steers the car and receives its heading");_world.ClearInputs();guest.ActiveProp.Batch2.SetDirection(Vector3.forward);float hp=guest.CurrentHp;ItemBattleBatch2SmokeCheck.Reset(host,guest.transform.position+Vector3.forward*2);
+                _hit.Reset(host,guest,0,5,EDamageTag.Physical,Vector3.back,0,true);_hit.CanBeBlocked=false;DamagePipeline.Resolve(_hit);Check(guest.CurrentHp==hp&&guest.ActiveProp.Batch2.CarRemaining>0,"Frontal melee immunity is host authoritative");ItemBattleBatch2SmokeCheck.Reset(host,guest.transform.position+Vector3.right*2);_hit.Reset(host,guest,2001,5,EDamageTag.Physical,Vector3.left,0,true);_hit.CanBeBlocked=false;DamagePipeline.Resolve(_hit);Check(guest.ActiveProp.Batch2.CarRemaining==0,"Side chair strike ejects driver immediately");yield return Wait(()=>Seen("car-broken"),"Client shell breaks with reliable flip cue");
+                Stage(2508,Vector3.zero,Vector3.forward*2);Signal("car-range-ready");yield return Wait(()=>guest.ActiveProp.Batch2.CarRemaining>0,"Guest takes a second car for the ranged counter fixture");host.ActiveProp.Equip(2502);host.ActiveProp.TryUse((guest.transform.position-host.transform.position).normalized);Check(guest.ActiveProp.Batch2.CarRemaining==0,"A real taser breaks car from the front");yield return Wait(()=>Seen("car-range-client"),"Client receives ranged ejection and electrical status");
+                Stage(2509,Vector3.zero,Vector3.forward*2.2f);Signal("water-ready");yield return Wait(()=>Effect(15).RuntimeId>0&&guest.ActiveProp.UsesRemaining==2,"Guest water jet leaves a synchronized pool and spends one of three charges");yield return Wait(()=>Seen("water-client"),"Client receives water jet/pool and Q cooldown");ItemBattleBatch2SmokeCheck.Reset(guest,Vector3.forward*1.7f);ItemBattleBatch2SmokeCheck.Reset(host,Vector3.forward*1.2f);ItemBattleBatch2SmokeCheck.Reset(_world.Animals[2],Vector3.forward*3.7f);host.ActiveProp.Equip(2502);Check(host.ActiveProp.TryUse(Vector3.forward),"Host taser enters water to invoke Lua chemistry");Check(guest.ActiveProp.TaserRemaining>0&&host.ActiveProp.TaserRemaining>0&&_world.Animals[2].ActiveProp.TaserRemaining>0,"Water chain includes shooter and non-primary victim");yield return Wait(()=>Seen("electric-client"),"Client sees conductive water and all electric/char/frizz states");
+                Stage(2510,Vector3.zero,Vector3.forward*2);Signal("snow-ready");yield return Wait(()=>guest.ActiveProp.Batch2.SnowDriverId==2&&host.ActiveProp.Batch2.SnowDriverId==2,"Driver snowball captures host through real sphere scanning");yield return Wait(()=>Seen("snow-client"),"Client sees synchronized occupants and smooth controlled rolling");float before=guest.CurrentHp,hpHost=host.CurrentHp;yield return Wait(()=>guest.ActiveProp.Batch2.SnowDriverId==0,"Snowball naturally hits the unchanged arena wall and bursts");Check(guest.CurrentHp<before&&host.CurrentHp<hpHost&&!guest.Body.isKinematic&&!host.Body.isKinematic,"Wall burst damages every occupant and restores rigidbodies");yield return Wait(()=>Seen("snow-burst-client"),"Client receives snow burst and restored control");Signal("done");yield return new WaitForSeconds(.4f);
+            }
+            else
+            {
+                MultiplayerLobbyView.Instance.Dispatch("join");yield return Wait(()=>net.IsConnected&&net.Lobby.InLobby,"Client connects through real KCP");net.PickLobbyAnimal(1004);net.SetLobbyReady(true);yield return Wait(()=>entry.Replicator.ReplicatedAnimalCount==5&&_world.InCombat,"Ten-prop draft starts five synchronized actors");Check(ItemBattleRules.IsDraftProp(_draft.OfferA)&&ItemBattleRules.IsDraftProp(_draft.OfferB)&&ItemBattleRules.IsDraftProp(_draft.OfferC),"Client receives legal offers from 3101..3110");
+                yield return Wait(()=>Seen("smoke-ready")&&Actor(2).ActivePropId==2506&&Actor(2).ActivePropUses==1,"Client receives smoke Q loadout");Use();yield return Wait(()=>Effect(10).RuntimeId>0&&ItemBattleWorldController.SmokeActive&&Actor(2).ActivePropUses==0&&_cues[110]>0,"Client renders real global smoke and reliable cue110");Signal("smoke-client");
+                yield return Wait(()=>Seen("net-ready")&&Actor(2).ActivePropId==2507,"Client receives net Q loadout");Use();yield return Wait(()=>Effect(12).RuntimeId>0&&Actor(1).NettedRemaining>0&&Actor(2).NettedRemaining>0,"Net center, self-net and enemy net all synchronize");Check(!entry.Replicator.GetProxy(2).CanAct&&!ArenaWorld.IsAuthoritative,"Client consumes net without simulating authority");Signal("net-client");
+                yield return Wait(()=>Seen("car-ready")&&Actor(2).ActivePropId==2508&&Actor(2).ActivePropUses==1,"Client receives car Q loadout");Use();yield return Wait(()=>Actor(2).BumperRemaining>0&&Effect(13).RuntimeId>0,"Client shows shell around driver, head outside");Move(Vector2.right);yield return Wait(()=>Actor(2).PropDriveDirection.x>.2f,"Host returns gradual steering rather than instant direction snapping");Move(Vector2.zero);Signal("car-steered");yield return Wait(()=>Actor(2).BumperRemaining<=0&&_cues[112]>0,"Side melee ejection removes client car shell");Signal("car-broken");
+                yield return Wait(()=>Seen("car-range-ready")&&Actor(2).ActivePropUses==1,"Client receives fresh car for ranged test");Use();yield return Wait(()=>Actor(2).BumperRemaining==0&&Actor(2).TaserRemaining>0,"Actual taser causes synchronized ranged ejection");Signal("car-range-client");
+                yield return Wait(()=>Seen("water-ready")&&Actor(2).ActivePropId==2509,"Client receives water Q loadout");Use();yield return Wait(()=>Effect(15).RuntimeId>0&&Effect(14).RuntimeId>0&&Actor(2).ActivePropUses==2,"Client renders water spray and blue pool with correct charge count");Signal("water-client");yield return Wait(()=>Effect(19).RuntimeId>0&&Actor(1).TaserRemaining>0&&Actor(2).TaserRemaining>0&&Actor(3).TaserRemaining>0&&Actor(3).FrizzedRemaining>0&&_cues[113]>0,"Client sees blue conduction and three chain-stunned animals");Signal("electric-client");
+                yield return Wait(()=>Seen("snow-ready")&&Actor(2).ActivePropId==2510,"Client receives snow Q loadout");Use();yield return Wait(()=>Effect(16).Age>.15f&&Actor(1).SnowDriverId==2&&Actor(2).SnowDriverId==2,"Client sees growing giant snowball with both occupants");Move(Vector2.left);yield return new WaitForSeconds(.15f);Move(Vector2.zero);Signal("snow-client");yield return Wait(()=>Actor(1).SnowDriverId==0&&Actor(2).SnowDriverId==0&&Effect(17).RuntimeId>0&&_cues[114]>0,"Client sees wall snow explosion and released occupants");Check(entry.Replicator.GetProxy(1).Body.isKinematic,"Remote bodies remain visual-only even after host ejects them");Signal("snow-burst-client");yield return Wait(()=>Seen("done"),"Both processes finish the full Batch2 flow");
+                var pools=FindObjectsByType<ItemBattleWorldController>(FindObjectsSortMode.None);Check(pools.Length==1&&pools[0].transform.parent.name==ArenaSceneLayers.Interactables,"Client keeps all new effects in its single Interactables pool");
+            }
+            net.OnClientReceiveSnapshot-=Snapshot;Check(_warnings.Count==0,"KCP Batch2 completed with zero runtime warnings/errors");
+#else
+            Check(false,"ENABLE_MIRROR is required");yield break;
+#endif
+        }
+    }
+}

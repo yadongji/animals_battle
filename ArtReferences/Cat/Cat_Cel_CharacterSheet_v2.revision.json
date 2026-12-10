@@ -1,0 +1,10 @@
+{
+  "mode": "built-in image_gen",
+  "asset": "E:\\大乱斗\\ArtReferences\\Cat\\Cat_Cel_CharacterSheet_v2.png",
+  "source": "E:\\大乱斗\\ArtReferences\\Cat\\Cat_Cel_CharacterSheet_v1.png",
+  "sourceSha256": "F7BD1A0933CBDBFEA5C67A5C80E5EBECAE5CA6D2FDABEB54AE67F57265159DE8",
+  "generatedSha256": "6C1CC05A716D481387FC314F6A07B09BB8BCFD7725661D4027C13E515A3CDC5C",
+  "promptRecord": "E:\\大乱斗\\ArtReferences\\Cat\\Cat_Cel_CharacterSheet_v2.prompt.txt",
+  "reference": "User-attached classic gray-cat crouching silhouette, mirrored to face right",
+  "unityIntegrationChanged": false
+}

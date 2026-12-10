@@ -1,0 +1,148 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5d7f88753464f544944bb16b9f672a9, type: 3}
+  m_Name: ArenaTuning
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaAnimals.Config.ArenaTuning
+  Acceleration: 20
+  AirAcceleration: 1.5
+  TurnSpeed: 720
+  RecoveryHeight: -3
+  RecoveryMargin: 1.2
+  KnockbackControlDelay: 0.3
+  KnockbackUpwardLift: 0.62
+  StaminaSegments: 3
+  StaminaDelay: 0.8
+  StaminaRecovery: 2.8
+  ExhaustDuration: 0.8
+  AttackCooldown: 0.32
+  ComboReset: 1
+  MeleeReach: 2
+  MeleeHalfAngle: 70
+  ThirdHitMultiplier: 1.5
+  ComboGrace: 1.1
+  AnimalCombatRhythms:
+  - AnimalConfigId: 1001
+    MeleeAttackCooldown: 2
+    ItemThrowCooldown: 2.6
+    MeleeDamageMultiplier: 1.25
+  - AnimalConfigId: 1002
+    MeleeAttackCooldown: 1.75
+    ItemThrowCooldown: 2.4
+    MeleeDamageMultiplier: 1.4
+  - AnimalConfigId: 1003
+    MeleeAttackCooldown: 1
+    ItemThrowCooldown: 1.9
+    MeleeDamageMultiplier: 1.2
+  - AnimalConfigId: 1004
+    MeleeAttackCooldown: 1.35
+    ItemThrowCooldown: 2.2
+    MeleeDamageMultiplier: 1
+  - AnimalConfigId: 1005
+    MeleeAttackCooldown: 1.3
+    ItemThrowCooldown: 2.2
+    MeleeDamageMultiplier: 1.25
+  ThirdHitStun: 1
+  PickupReach: 2.1
+  CarryHeight: 2.3
+  CarryMoveMultiplier: 0.65
+  ThrowSpeed: 12
+  ThrowLift: 6
+  ThrowChargeTime: 0.8
+  ChargedThrowMultiplier: 1.35
+  SoftAimHalfAngle: 18
+  SoftAimRange: 16
+  ThrowOwnerImmunity: 0.4
+  ItemSoftAimHalfAngle: 45
+  ChargeLightRange: 6
+  ChargeFullRange: 14.5
+  ChargeReferenceSpeed: 12
+  ChargeLightLiftMultiplier: 1.45
+  ChargeFullLiftMultiplier: 0.25
+  ChargePowerMultipliers: {x: 0.75, y: 1, z: 1.45}
+  ItemReleaseHeight: 1
+  ItemReleaseForward: 1.2
+  ItemGroundClearance: 0.2
+  ItemSpawnClearance: 0.6
+  FoodMorphDuration: 2.5
+  FeedingBurpKnockback: 2.4
+  MaxHoldOpponentDuration: 1
+  MinThrowDist: 2.2
+  MaxThrowDist: 12
+  OpponentThrowLift: 5
+  ThrowFlightGrace: 0.3
+  CarryDropClearance: 0.15
+  AnimalThrowOverrides:
+  - AnimalConfigId: 1001
+    ThrowPowerOverride: 0
+    MaxHoldDurationOverride: 0
+  - AnimalConfigId: 1002
+    ThrowPowerOverride: 0
+    MaxHoldDurationOverride: 0
+  - AnimalConfigId: 1003
+    ThrowPowerOverride: 0
+    MaxHoldDurationOverride: 0
+  - AnimalConfigId: 1004
+    ThrowPowerOverride: 0
+    MaxHoldDurationOverride: 0
+  - AnimalConfigId: 1005
+    ThrowPowerOverride: 0
+    MaxHoldDurationOverride: 0
+  WallSegments: 64
+  WallThickness: 0.65
+  WallHeight: 5.5
+  WallVisualHeight: 1
+  WallBounciness: 0.65
+  WallFriction: 0.15
+  WallJointOverlap: 0.08
+  WallSlamDamage: 28
+  WallSlamStun: 0.9
+  WallSlamMinSpeed: 1
+  WallReboundMultiplier: 0.45
+  WallReboundMinSpeed: 3
+  WallReboundMaxSpeed: 8
+  WallReboundTangentRetention: 0.3
+  BodySlamDamage: 18
+  BodySlamReboundSpeed: 4
+  BodySlamStun: 0.35
+  SlamHitStopDuration: 0.055
+  SlamHitStopTimeScale: 0.1
+  SlamShakeDuration: 0.16
+  SlamShakeAmplitude: 0.12
+  SleepGaugeRate: 7
+  AttackSleepGauge: 9
+  PandaSleepDuration: 3
+  WakeRadius: 3.8
+  WakeForce: 21
+  DodgeSpeed: 13
+  DodgeDuration: 0.28
+  RatInvulnerability: 0.18
+  DodgeCooldown: 0.8
+  ChairReach: 2.8
+  ChairHalfAngle: 105
+  ChairStun: 0.65
+  BlockDuration: 0.45
+  BlockHalfAngle: 75
+  BananaSpeedMultiplier: 3
+  BananaSlipDuration: 1
+  GasDuration: 4
+  GasRadius: 2.2
+  GasTickInterval: 0.8
+  GasDamage: 3
+  DebtDuration: 4
+  DebtSpeedMultiplier: 0.55
+  DebtTransferCooldown: 0.7
+  ItemLifetime: 40
+  SpawnInterval: 3
+  SpawnTelegraph: 1.5
+  RoundDuration: 120
+  AiDecisionInterval: 0.13
+  EmoteCooldown: 2.5

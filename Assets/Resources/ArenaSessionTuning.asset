@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05f7218c0b0262f4592fa5a4334844a7, type: 3}
+  m_Name: ArenaSessionTuning
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaAnimals.Config.ArenaSessionTuning
+  TotalRounds: 3
+  DraftDuration: 10
+  RoundEndDuration: 5
+  RankPoints: 0500000003000000020000000100000000000000
+  EnabledCardIds: b90b0000ba0b0000bd0b0000be0b0000c10b0000c40b0000c50b0000c60b0000
+  ShrinkStartsAt: 30
+  FinalRadius: 8.5
+  LuaTickInterval: 0.1
+  AirdropInterval: 15
+  AirdropWarning: 2
+  CardSpawnItemLimit: 64
+  HeavyKnockbackThreshold: 12

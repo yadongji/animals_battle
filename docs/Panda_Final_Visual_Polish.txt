@@ -1,0 +1,34 @@
+1001 大熊猫封板表现：动态肚皮肉褶 / 墨镜扫光 / 漫画鼻涕泡
+
+原图与派生资产
+原始 Belly.png 与 ArtReferences 原稿保持不变。
+新生成 Belly_Clean.png、BellyArc_Upper.png、BellyArc_Lower.png，保持相同画布与锚点。
+离线切图通过黑线连通域识别两条内部弧线，只修补其周围局部奶油白底色；外轮廓、白贴纸边与所有透明度保持原样。
+默认 Resources/CommercialPandaParts.asset 的 Belly 已绑定 Clean，BellyArcUpper / BellyArcLower 已绑定两条透明弧线。
+重新处理：ArenaAnimals/Commercial Panda/Apply Final Belly Layers (Keep Original Art)。
+原有 Extract Atlases And Apply Default Skin 入口也会自动生成并绑定新图层。
+
+Inspector 调整位置（Play 时展开动物的 VisualRoot）
+1. LayeredPaperRig/Belly -> PandaBellyArcLayer
+   LowerThreshold=0.004，UpperThreshold=0.030；SpringVelocityLead=0.035，VerticalSpeedGain=0.012。
+   先将信号按阈值归一化，再 SmoothStep 到 0..1；静止/下落显示下弧，上弹切上弧。
+   DigestionOpacity=0.45，消化时减淡；与身体同步红闪，橡皮擦缺口时一同淡出。
+   两层在 Belly 子节点 z=-0.001；领奖台只拷贝默认下弧。
+2. LayeredPaperRig/Head -> BossAccessoryLayer
+   GlintInterval=4.5 秒、GlintDuration=0.28 秒。
+   一张复用 Quad 配合共享遮罩 Shader 与属性块，只扫过完好墨镜的深色部分，破损后停止。
+   墨镜不随表情抬高，破损保留歪斜与 -0.09 下垂；完好/破损普通状态均强撑坏笑。
+3. LayeredPaperRig/Head -> PandaNoseBubbleVisual
+   NoseUV=(0.47,0.40)，BubbleWidth=0.33，BubbleHeight=0.40，BreathFrequency=0.55，PopDuration=0.24 秒。
+   睡眠或摸鱼椅状态驱动；泡与四颗水珠均复用，醒来/受击打断/起身触发短促爆泡与轻音效。
+   泡保留自己的亮白/淡蓝颜色，身体染绿时也不会一起变成绿泡。
+   客机读取已有 Sleep / IsRestingChair 快照，不新增权威逻辑或网络协议。
+
+三分钟手测
+进入 Phase1Greybox.unity Play -> 角色喜剧实验室 -> 1001 大熊猫。
+点击循环步态，切 0.5x，观察肚皮上下弹簧与两道肉褶轮流显现；消化时观察肉褶减淡。
+点击睡觉，观察鼻尖气泡涨缩；用受击/恢复正常唤醒，观察四滴水珠弹开；坐摸鱼椅也应出现同一气泡。
+完好站立等约 4.5 秒，观察墨镜白色斜向轻扫光和轻“叮”声；拍碎配件后应停止，日常仍坏笑，特殊表情正常优先。
+编辑模式更换分层资产后，如已有预览节点缓存，可点 LayeredPaperRig 的 Apply Layered Part Set Preview 刷新。
+
+完整源文件清单、资产像素审计、25 套回归、KCP 联机与编译检查见 Artifacts/panda-final-polish-validation/。

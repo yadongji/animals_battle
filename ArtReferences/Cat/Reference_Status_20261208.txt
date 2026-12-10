@@ -1,0 +1,17 @@
+1004 哈基米 · 纤细机灵小橘猫（默认原画修订）
+
+当前默认两张原图：
+- Cat_Cel_CharacterSheet_v1.png：完整四脚轻巧站姿 + 右侧 8 个独立身体部件。
+- Cat_Cel_HeadExpressions_8_v1.png：2 行 × 4 列全头表情。
+
+表情顺序（左到右、上到下）：
+Normal / SlapAttack / LaserHypnosis / Exhausted
+HissSpike / DizzyHollow / HeadacheSquint / CrushedBlank
+
+当前提示词记录：Generation_Prompts_SlimDefault_20261208.txt
+生成方式：内置 image_gen；包含身体平涂精修及哈气耳位/熏晕凹脸精修。
+
+旧胖大橘设计和其原有提示词已逐字节归档至 Skins/FatOrange/，未来皮肤名「大橘为重」。
+根目录原有 Generation_Prompts_v1.txt / 旧表情精修文本属于上一版历史记录，当前修订请以上述新记录为准。
+
+本次只更新 ArtReferences 原画与归档：未重新切图、未导入/替换 Unity PNG、未改动 CommercialCatParts.asset、Default_1004.asset、C#、Lua、xLua 生成绑定或玩法配置。Unity 里当前已装配的视觉和玩法保持原样，等待下一次明确接入任务。

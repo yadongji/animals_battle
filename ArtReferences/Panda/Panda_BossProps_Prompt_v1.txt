@@ -1,0 +1,19 @@
+Use case: stylized-concept. Asset type: production 2D game accessory atlas for an original cartoon panda.
+Input image 1 is ONLY a style and palette reference. Create an entirely NEW picture containing NO panda or character.
+
+Make a clean landscape 3:2 sheet, six isolated objects arranged as exactly TWO ROWS by THREE COLUMNS. Each object fits comfortably inside its own invisible equal cell, surrounded by generous uninterrupted beige gutters. No objects overlap or touch adjacent cells or the canvas edge. No labels, letters, digits, signatures, watermark, grid lines, or floor shadows.
+
+Style: authentic 1950s hand-inked theatrical cel cartoon, elastic expressive pure black ink contours, large flat colours, at most ONE crisp hard-edge shadow tone. Match the reference's warm cream palette and clean OPAQUE WHITE DIE-CUT STICKER OUTLINE around EVERY object's complete silhouette. Absolutely no 3D render, no realistic material, no plastic gloss, no gradients, no airbrush, no texture noise.
+Background MUST be one perfectly FLAT SOLID warm beige RGB(251,231,208), hex #FBE7D0, edge to edge. NOT white. White sticker outlines must be clearly distinguishable from the beige background for offline flood keying.
+
+Top row, intact arrogant gangster-boss gear:
+LEFT: oversized, wide flamboyant thick pure-black sunglasses, sharply upswept wide frames, deep black lenses with two bold diagonal white comic glints. Broad horizontal silhouette.
+CENTRE: a thick long rich brown cigar, bold gold band, hot orange-red ember tip, just a small connected curl of graphic grey-white smoke. Strong chunky silhouette, horizontal with a slight upward tilt.
+RIGHT: a plump vintage dark brown rigid leather briefcase, a rounded top carry handle and TWO prominent gold latches, flat hand-drawn front view with minimal perspective.
+
+Bottom row, corresponding broken versions:
+LEFT: the same sunglasses shattered and crooked, snapped sagging bridge, one lens with an exaggerated spiderweb crack and a corner missing; missing portions expose the SAME beige background, not a white fill. Keep the whole broken frame visually contiguous, no scattered detached shards.
+CENTRE: the same cigar snapped at its middle, downstream half hanging down at approximately 90 degrees, dark extinguished tip, no glowing ember; clearly broken but one contiguous object.
+RIGHT: the same briefcase with its lid burst open and hanging crooked, popped clasps, several crumpled WHITE documents and GREEN cartoon banknotes visibly protruding out of the case. Papers attached/overlapping the case silhouette, no free-floating extra objects.
+
+Keep the identities consistent across each column. The lower row shows unmistakable slapstick damage. All six items are separated by plenty of flat beige, maintain thick black outlines and clean opaque white sticker borders. Only the SIX requested accessories.

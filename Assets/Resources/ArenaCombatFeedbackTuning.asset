@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dda46ead319485d4685a93288f874ef0, type: 3}
+  m_Name: ArenaCombatFeedbackTuning
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaAnimals.Config.ArenaCombatFeedbackTuning
+  HideStatusTextCues: 1
+  FlattenDuration: 2.6
+  FlattenY: 0.39
+  FlattenKnockbackMultiplier: 1.55
+  CrushedVoicePitch: 1.42
+  BurpRadius: 2.8
+  BurpForce: 3.2
+  WallComboWindow: 1.8
+  WallComboPitchStep: 0.14
+  LightHitstop: 0.04
+  HeavyHitstop: 0.07
+  ItemHitstop: 0.05
+  WallHitstop: 0.1
+  HitstopJitter: 0.032
+  JitterFrequency: 95
+  FlashDuration: 0.04
+  RedFlashDuration: 0.32
+  HurtFaceDuration: 0.45
+  HitRedTint: {r: 1, g: 0.16, b: 0.16, a: 1}
+  FoodInflateDuration: 0.28
+  FoodInflateAmount: 0.35
+  LightSquash: 0.2
+  HeavySquash: 0.34
+  DirectionalHitLean: 18
+  HealthBarSize: {x: 128, y: 9}
+  WhiteBarDelay: 0.15
+  WhiteBarSmoothness: 10
+  FloatingTextDuration: 0.85
+  FloatingTextRise: 0.9
+  FloatingTextPoolSize: 48
+  SparkCount: 10
+  CardPulseDuration: 0.65
+  EnableAudio: 1
+  ImpactVolume: 0.58
+  ComboPitches: {x: 0.92, y: 1.08, z: 1.28}
+  ChairPitch: 0.72
+  WallPitch: 0.6
+  ItemPitch: 0.84
+  PalmWindupDuration: 0.04
+  PalmStrikeDuration: 0.1
+  PalmRecoveryDuration: 0.16
+  PalmWindupDistance: 0.065
+  PalmLungeDistance: 0.45
+  PalmLeanDegrees: 25
+  PalmHeavyScale: 1.2
+  PalmSwingMaterial: {fileID: 2100000, guid: 1124bcbcc2134b4438ab9d2f8b7de438, type: 2}
+  PalmArcHeight: 0.95
+  PalmArcHalfAngle: 70
+  PalmArcDuration: 0.22
+  PalmArcWidth: 0.16
+  WhooshVolume: 0.26
+  PandaWhooshPitch: 0.78
+  RatWhooshPitch: 1.18
+  WhooshComboStep: 0.14

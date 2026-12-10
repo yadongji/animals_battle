@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae04bad2999054f49a9fb7ef609be1fb, type: 3}
+  m_Name: Face_Panda
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaAnimals.Presentation.FaceExpressionSet
+  Normal: {fileID: 2800000, guid: f22208f266393c14aa4dc3376cf953c1, type: 3}
+  DriftPanic: {fileID: 2800000, guid: 055199b3cf7db6d4881e336ffb3fa060, type: 3}
+  AttackOrSmug: {fileID: 2800000, guid: f72bcf1c348b1704baeffe81755d4cb6, type: 3}
+  ScaredOrLifted: {fileID: 2800000, guid: 70738f81f6b2e484cb04e9276fe2ea45, type: 3}
+  StunOrHurt: {fileID: 2800000, guid: a49138c15d615284b9e19ad23331beec, type: 3}
+  Sleep: {fileID: 2800000, guid: f4d7d0e046784ea4a8f99d4295776636, type: 3}
+  BuryLitter: {fileID: 0}
+  Hiss: {fileID: 2800000, guid: 4ddaa5ed97e672a44b6289c02bc42f4f, type: 3}
+  Burp: {fileID: 2800000, guid: 0b3413a0d1481bb4695495b1f3f5907a, type: 3}
+  Retch: {fileID: 2800000, guid: 017bf092d816e7f41ba9623284d364de, type: 3}
+  CrushedPeek: {fileID: 2800000, guid: 1b8f26a74127cb64fb89de1a4ff6fca2, type: 3}
+  WeakStink: {fileID: 0}

@@ -1,0 +1,56 @@
+阶段 2：联机准备大厅与连续开局
+
+三步双开
+1. Unity 等待编译完成后重新 Play Phase1Greybox，按 Esc 解锁鼠标，点“创建联机房间（房主）”。现在先进入准备大厅；可选动物和地图，空槽会补 AI。
+2. 打开 Builds/MultiplayerTest/ArenaAnimals.exe，按 Esc，在右侧填 127.0.0.1（或房主局域网 IP:端口）并加入。两边可同时选大熊猫；客机点“准备”，房主点“开始大乱斗”。
+3. 正常完成三轮后，房主点领奖台结果面板的“返回准备大厅”。双方保持连接和槽位，可换动物/地图、重新准备再开一局。
+
+默认编译宏已加 ENABLE_MIRROR；ENABLE_XLUA 保留。单人入口仍直接沿用原来的三轮选牌流程，不经过准备大厅。
+旧自动化 -arenaOvernightNetHost / -arenaOvernightNetClient 和显式 -arenaDirectBattle 保持原有直进战斗行为。新 -arenaLobbyNetHost / -arenaLobbyNetClient 始终测试准备大厅。
+
+房间与安全边界
+- 固定 5 槽：真人/AI、昵称、动物、准备状态、连接 ID。默认动物为 1001..1005，真人可重复选择。
+- 动物/地图只可在准备阶段更改；换动物取消本人的准备，换地图取消所有客机准备。所有真人准备后开战，AI 自动补齐。
+- 选动物和准备消息不包含客户端自报的 EntityId，服务端按连接所有权绑定槽位。选地图、开战、回大厅和改连接地址仅房主有权操作。
+- 回大厅清空角色、道具、代理、选牌、成绩、观战和领奖台表现，保留连接、所选阵容和地图，重置客机准备状态。
+- 新增 MatchId 区分局次；可靠开始/返回消息控制表现生命周期，旧的非可靠快照在大厅或下一局均被丢弃。
+- 玩家断线后该槽恢复 AI；客机断线显示中文提示并回到干净入口，重新选择模式前不运行空场景战斗。
+- 网络 HUD 只在联机连接期间显示房主/客机、真人数与实时 RTT；<60ms 绿、60..140ms 黄、>140ms 红。
+
+Transport / Steam P2P 接入口
+- LobbyRoomState、LobbyState、MultiplayerSessionController 和 UI 不引用 KCP、Steamworks 或 FizzySteamworks API。
+- ArenaTransportBootstrap 是唯一的默认 KCP 安装/地址解析适配器，端口默认 7777。
+- 在 GameEntry 对象上预先添加 ArenaTransportBootstrap，可设置 KcpPort 和 AdvertisedAddress（多网卡机器建议明确填可达的局域网 IPv4）。
+- 下阶段把 FizzySteamworks Transport 或 Mirror MultiplexTransport 拖给 ExternalTransport，且在服务 Initialize 之前配置；大厅与战斗无需改代码。
+- 外置 Transport 的地址不按 IP:端口解析；Steam 异步创建房间后可调用 INetService.UpdateAdvertisedRoomAddress(roomCode) 可靠更新全员连接地址。
+- 当前未安装/接入 Steam SDK 与中继，不声称已完成互联网 Steam P2P；本阶段使用真实 KCP localhost / LAN。
+- 大厅协议地图 ID 为 1=经典圆盘、2=魔鬼学习桌；已有地图系统仍为 0/1，只在会话启动边界转换。
+
+主要修改/新增
+Network/NetContracts.cs：大厅契约、会话标识、Ping 与房间操作接口；旧接口方法签名保留。
+Network/MirrorSteamNetService.cs + MirrorLobbyProtocol.cs：可靠大厅消息、连接分配/回收、房主权限、局次过滤。
+Network/LobbyRoomState.cs：与传输解耦的五槽状态校验。
+Network/ArenaTransportBootstrap.cs：KCP / 外置 Transport 安装与连接地址适配。
+Network/NetworkStartupOptions.cs：交互默认与旧自动化启动兼容。
+Network/LocalLoopbackNetService.cs：Ping=0 与大厅接口无副作用回退。
+Network/ClientWorldReplicator.cs：回大厅清理旧根节点、局次缓存和插值状态。
+Core/GameEntry.cs：安装会话控制器、网络 HUD 和新测试；联机开房不再直接开战。
+GameMode/MultiplayerSessionController.cs：准备/开始/返回/断线的世界与 UI 生命周期衔接。
+GameMode/ArenaWorld.cs：按大厅五槽构建阵容；阻止旧 HUD 越过大厅直接重开。
+GameMode/MatchFlowController.cs：大厅阶段重置。
+GameMode/ArenaMapManager.cs + UI/ArenaMapSelectionView.cs：联机地图改由大厅房主设置。
+UI/MultiplayerLobbyView.cs：纯代码中文 UGUI 准备大厅、连接入口、断线提示及无全局时钟修改的短淡入。
+UI/NetworkStatusHudView.cs：预建文本缓存的实时 Ping HUD。
+LuaScripts/UI/UI_MultiplayerLobby.lua：大厅视图业务与按钮路由，使用 LuaFunction，不新增 CSharpCallLua 委托。
+LuaScripts/UI/UI_GreyboxHUD.lua：结果按钮回大厅及真人/本地槽位显示。
+Resources/LuaScripts/UI/*.lua.txt：随构建同步的 Lua 副本。
+Tests/MultiplayerLobbySmokeCheck.cs：真实双端大厅、双熊猫、地图、三轮、回大厅、重开、旧包过滤、断线与零分配检查。
+Tests/SpectatorSmokeCheck.cs：坐姿晃动改为跨帧取样，消除正弦动画两端恰好近似同角度的旧断言误报；阈值与坐姿动作不改。
+Tools/Run-LobbyNetwork-Validation.ps1：一键真实 KCP 双进程验收；-MultiplayerBuild 使用联机测试包。
+Tools/Verify-Stage2Lobby-SourcePolicy.ps1：保护全部战斗/美术文件、预生成 Wrap、旧方法签名及 Transport 解耦。
+ProjectSettings/ProjectSettings.asset：Standalone 启用 ENABLE_MIRROR，不改其他设置。
+
+复验
+powershell -File Tools/Run-LobbyNetwork-Validation.ps1 -RunName 自选新名称
+powershell -File Tools/Run-Overnight-Validation.ps1 -RunName 自选新名称
+完整清单与自动验收汇总见 Artifacts/stage2-lobby-validation/source-manifest.json 和 verification-overview.json。

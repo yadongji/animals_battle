@@ -1,0 +1,255 @@
+{
+    "BodySource": "ArtReferences/Panda/Panda_Cel_Final_CharacterSheet_v4.png",
+    "FaceSource": "ArtReferences/Panda/Panda_Cel_HeadExpressions_8_v1.png",
+    "LeftPupilUV": {
+        "x": 0.36292383074760439,
+        "y": 0.5046947002410889
+    },
+    "RightPupilUV": {
+        "x": 0.6503809094429016,
+        "y": 0.5021278858184815
+    },
+    "Parts": [
+        {
+            "Name": "Head_Blank",
+            "SourceRect": {
+                "x": 795,
+                "y": 108,
+                "width": 320,
+                "height": 274
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "HairTuft",
+            "SourceRect": {
+                "x": 822,
+                "y": 392,
+                "width": 95,
+                "height": 85
+            },
+            "Width": 222,
+            "Height": 202,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Belly",
+            "SourceRect": {
+                "x": 1155,
+                "y": 15,
+                "width": 456,
+                "height": 412
+            },
+            "Width": 944,
+            "Height": 856,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "ArmL",
+            "SourceRect": {
+                "x": 851,
+                "y": 436,
+                "width": 243,
+                "height": 240
+            },
+            "Width": 518,
+            "Height": 512,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "ArmR",
+            "SourceRect": {
+                "x": 1145,
+                "y": 435,
+                "width": 240,
+                "height": 240
+            },
+            "Width": 512,
+            "Height": 512,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "LegL",
+            "SourceRect": {
+                "x": 869,
+                "y": 713,
+                "width": 203,
+                "height": 206
+            },
+            "Width": 438,
+            "Height": 444,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "LegR",
+            "SourceRect": {
+                "x": 1242,
+                "y": 712,
+                "width": 204,
+                "height": 206
+            },
+            "Width": 440,
+            "Height": 444,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Tail",
+            "SourceRect": {
+                "x": 1462,
+                "y": 502,
+                "width": 143,
+                "height": 140
+            },
+            "Width": 318,
+            "Height": 312,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_Normal",
+            "SourceRect": {
+                "x": 60,
+                "y": 95,
+                "width": 333,
+                "height": 321
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_Smug",
+            "SourceRect": {
+                "x": 466,
+                "y": 96,
+                "width": 333,
+                "height": 321
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_Sleep",
+            "SourceRect": {
+                "x": 869,
+                "y": 96,
+                "width": 336,
+                "height": 321
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_Headache",
+            "SourceRect": {
+                "x": 1275,
+                "y": 95,
+                "width": 337,
+                "height": 322
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_DizzyHollow",
+            "SourceRect": {
+                "x": 64,
+                "y": 523,
+                "width": 326,
+                "height": 328
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_Burp",
+            "SourceRect": {
+                "x": 465,
+                "y": 523,
+                "width": 335,
+                "height": 328
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_Scared",
+            "SourceRect": {
+                "x": 870,
+                "y": 523,
+                "width": 336,
+                "height": 329
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        },
+        {
+            "Name": "Head_CrushedBlank",
+            "SourceRect": {
+                "x": 1277,
+                "y": 523,
+                "width": 335,
+                "height": 328
+            },
+            "Width": 1024,
+            "Height": 1024,
+            "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+            }
+        }
+    ],
+    "Matte": "Exterior-connected beige only; enclosed cream and white sticker borders retained"
+}

@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 525da5dd4cc2dcc4d9aaea92ca7eb954, type: 3}
+  m_Name: CatCombatTuning
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaAnimals.Config.CatCombatTuning
+  SlapDebounce: 0.11
+  OverloadWindow: 1.2
+  OverloadDuration: 1.8
+  InstinctRange: 1.55
+  InstinctReachMultiplier: 0.95
+  InstinctHeightTolerance: 1.8
+  EnableInstinctSlaps: 1
+  KickCooldown: 3.5
+  EmptyHopCooldown: 1.2
+  KickApproachDuration: 0.22
+  KickReboundDuration: 0.32
+  KickDamage: 7
+  KickForce: 10
+  KickStun: 0.35
+  KickSpeed: 22
+  KickUpSpeed: 5
+  ReboundSpeed: 11
+  ReboundUpSpeed: 7
+  LaserRange: 7.5
+  LaserWindup: 0.15
+  LaserSpeedMultiplier: 1.35
+  LaserTurnAngle: 75
+  LaserSkidDuration: 0.25
+  SlapPoseDuration: 0.14
+  LoafLegScale: 0.15
+  FastGearDelay: 0.45
+  FastGearRamp: 0.14
+  FastSpeedMultiplier: 1.22
+  RunTurnAngle: 85
+  RunSkidDuration: 0.26
+  SkidEndSpeed: 0.12
+  SmugDuration: 1.2
+  WheelRadius: 0.22
+  WheelSpinSpeed: 34
+  WheelSmokeInterval: 0.09
+  TailWaveAmplitude: 0.035
+  SprintLegFrequency: 2.8
+  SprintForelegAngle: 30
+  SprintHindlegAngle: 38
+  SprintBodyLean: 7
+  SprintBodyLowering: 0.035
+  AfterimageInterval: 0.045
+  AfterimageLifetime: 0.17
+  AfterimageSpacing: 0.055
+  AfterimageAlpha: 0.2
+  SpeedLineLength: 0.55
+  RestBallBreathFrequency: 1.55
+  RestBallBreathAmount: 0.025

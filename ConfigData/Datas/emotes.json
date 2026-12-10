@@ -1,0 +1,7 @@
+[
+  { "id": 5001, "code": "taunt_laugh", "display_name": "嘲讽大笑", "icon_key": "Icons/emote_laugh", "sfx_key": "Audio/emote_laugh", "cooldown": 2.5 },
+  { "id": 5002, "code": "cry_sob", "display_name": "哭唧唧", "icon_key": "Icons/emote_cry", "sfx_key": "Audio/emote_cry", "cooldown": 2.5 },
+  { "id": 5003, "code": "question_mark", "display_name": "大问号", "icon_key": "Icons/emote_question", "sfx_key": "Audio/emote_question", "cooldown": 2.5 },
+  { "id": 5004, "code": "red_rage", "display_name": "红温冒烟", "icon_key": "Icons/emote_rage", "sfx_key": "Audio/emote_rage", "cooldown": 2.5 },
+  { "id": 5005, "code": "weak_thumbs_up", "display_name": "弱赞", "icon_key": "Icons/emote_thumbsup", "sfx_key": "Audio/emote_thumbsup", "cooldown": 2.5 }
+]

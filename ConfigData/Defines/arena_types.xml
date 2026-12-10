@@ -1,0 +1,104 @@
+<module name="">
+    <enum name="EItemCategory">
+        <var name="Throwable" value="1" comment="纯投掷/陷阱/消耗品"/>
+        <var name="Weapon" value="2" comment="攻守一体武器(有耐久且可投掷)"/>
+    </enum>
+
+    <enum name="EDamageTag">
+        <var name="Physical" value="1"/>
+        <var name="Smelly" value="2" comment="臭味(榴莲)"/>
+        <var name="Debt" value="3" comment="债务重压(红色超额花呗)"/>
+        <var name="Fear" value="4" comment="做题恐惧(五三)"/>
+        <var name="Water" value="5" comment="液体/提神(冰美式)"/>
+        <var name="Food" value="6" comment="诱惑食物(薯条)"/>
+        <var name="CyberLag" value="7" comment="460卡顿"/>
+        <var name="Slip" value="8" comment="打滑(香蕉皮)"/>
+    </enum>
+
+    <bean name="AnimalConfig">
+        <var name="id" type="int"/>
+        <var name="code" type="string"/>
+        <var name="display_name" type="string"/>
+        <var name="max_hp" type="float"/>
+        <var name="mass" type="float"/>
+        <var name="throw_power" type="float"/>
+        <var name="item_throw_speed_multiplier" type="float"/>
+        <var name="item_throw_arc_multiplier" type="float"/>
+        <var name="max_hold_opponent_duration" type="float"/>
+        <var name="move_speed" type="float"/>
+        <var name="melee_damage" type="float"/>
+        <var name="melee_knockback" type="float"/>
+        <var name="special_gauge_max" type="float"/>
+        <var name="prefab_key" type="string"/>
+    </bean>
+
+    <bean name="ItemConfig">
+        <var name="id" type="int"/>
+        <var name="code" type="string"/>
+        <var name="display_name" type="string"/>
+        <var name="category" type="EItemCategory"/>
+        <var name="durability" type="int"/>
+        <var name="stamina_throw_cost" type="int"/>
+        <var name="is_high_value" type="bool"/>
+        <var name="base_damage" type="float"/>
+        <var name="knockback_force" type="float"/>
+        <var name="tags" type="list,EDamageTag"/>
+        <var name="icon_key" type="string"/>
+        <var name="prefab_key" type="string"/>
+    </bean>
+
+    <bean name="ReactionRule">
+        <var name="id" type="int"/>
+        <var name="animal_id" type="int"/>
+        <var name="item_id" type="int"/>
+        <var name="lua_handler" type="string"/>
+        <var name="damage_multiplier" type="float"/>
+        <var name="heal_amount" type="float"/>
+        <var name="status_to_apply" type="string"/>
+        <var name="status_duration" type="float"/>
+    </bean>
+
+    <bean name="RoguelikeCardConfig">
+        <var name="id" type="int"/>
+        <var name="code" type="string"/>
+        <var name="short_title" type="string"/>
+        <var name="archetype" type="string"/>
+        <var name="lua_script" type="string"/>
+        <var name="icon_key" type="string"/>
+        <var name="param1" type="float"/>
+        <var name="param2" type="float"/>
+    </bean>
+
+    <bean name="ItemSpawnWeight">
+        <var name="item_id" type="int"/>
+        <var name="weight" type="int"/>
+    </bean>
+
+    <bean name="ArenaMapConfig">
+        <var name="id" type="int"/>
+        <var name="code" type="string"/>
+        <var name="display_name" type="string"/>
+        <var name="disc_radius" type="float"/>
+        <var name="max_ground_items" type="int"/>
+        <var name="min_spawn_distance" type="float"/>
+        <var name="env_event_lua" type="string"/>
+        <var name="spawn_weights" type="list,ItemSpawnWeight"/>
+        <var name="food_spawn_weights" type="list,ItemSpawnWeight"/>
+    </bean>
+
+    <bean name="EmoteConfig">
+        <var name="id" type="int"/>
+        <var name="code" type="string"/>
+        <var name="display_name" type="string"/>
+        <var name="icon_key" type="string"/>
+        <var name="sfx_key" type="string"/>
+        <var name="cooldown" type="float"/>
+    </bean>
+
+    <table name="TbAnimal" value="AnimalConfig" input="animals.json"/>
+    <table name="TbItem" value="ItemConfig" input="items.json"/>
+    <table name="TbReactionMatrix" value="ReactionRule" input="reaction_matrix.json"/>
+    <table name="TbRoguelikeCard" value="RoguelikeCardConfig" input="roguelike_cards.json"/>
+    <table name="TbArenaMap" value="ArenaMapConfig" input="arena_maps.json"/>
+    <table name="TbEmote" value="EmoteConfig" input="emotes.json"/>
+</module>

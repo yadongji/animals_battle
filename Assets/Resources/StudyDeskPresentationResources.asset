@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab5a136540c4d884a8ccbe70c2753029, type: 3}
+  m_Name: StudyDeskPresentationResources
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaAnimals.Presentation.StudyDeskPresentationResources
+  RedCross: {fileID: 2800000, guid: b419bfc064d75b848abeea57df4045d7, type: 3}
+  PaintSplash: {fileID: 2800000, guid: bffff801887345c4f86d99cbecd381ff, type: 3}
+  WoodGrain: {fileID: 2800000, guid: 95868c92f4804db438cbba1aa8f6a23d, type: 3}
+  GridPaper: {fileID: 2800000, guid: f6680554141d15a4093585bedb00eff8, type: 3}
+  BookSpines: {fileID: 2800000, guid: 3f734573c4baf884e8632106bee8bc8c, type: 3}
+  Pencil: {fileID: 2800000, guid: 9c93e9dc771c37347a4ce156a426dfe5, type: 3}
+  PaintTube: {fileID: 2800000, guid: ae05c5c74317c8247a12e583231202f8, type: 3}
+  Eraser: {fileID: 2800000, guid: 2585af94adb38444ba5fdd70c21cb3f7, type: 3}
+  WeakFace: {fileID: 2800000, guid: 874a345c22e35c74496aa5bcffbc30e7, type: 3}
+  PaperMaterial: {fileID: 2100000, guid: 1d73141d7dfe9a94fa900917d16da70e, type: 2}
+  ErasureMaterial: {fileID: 2100000, guid: d5d805f58e4c7e748a00ca998e5861b0, type: 2}
+  StainStencilMaterial: {fileID: 2100000, guid: 57083a73a8841b04882ff432ccbf8d34, type: 2}
+  QuadMesh: {fileID: 4300000, guid: d9b70425b6190b64a8260add11f7512f, type: 2}
